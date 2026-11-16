@@ -1,0 +1,13 @@
+# IDE
+.idea/
+*.iml
+
+# Gradle / Writerside build output
+.gradle/
+build/
+out/
+classes/
+.kotlin
+
+# OS
+.DS_Store
