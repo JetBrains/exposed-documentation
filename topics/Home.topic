@@ -18,7 +18,7 @@
                summary="Learn how to create and query tables in Kotlin with Exposed DSL API">
                 Get Started with Exposed
             </a>
-            <a href="https://jetbrains.github.io/Exposed/api/index.html" type="server"
+            <a href="https://jetbrains.github.io/exposed-api-docs/index.html" type="server"
                summary="External API Documentation">
                 API Reference
             </a>

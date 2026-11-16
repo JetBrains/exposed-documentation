@@ -21,9 +21,9 @@ module is based on a different date-time library, offering different features an
 
 | Module                                                                                                                                    | Based on                                                                                | Use                                                                                         |
 |-------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------|
-| [`exposed-kotlin-datetime`](https://jetbrains.github.io/Exposed/api/exposed-kotlin-datetime/org.jetbrains.exposed.v1.datetime/index.html) | [`kotlinx-datetime`](https://kotlinlang.org/api/kotlinx-datetime/)                      | Modern Kotlin-first approach, recommended for new projects.                                 |
-| [`exposed-java-time`](https://jetbrains.github.io/Exposed/api/exposed-java-time/org.jetbrains.exposed.v1.javatime/index.html)             | [Java 8 Time](https://docs.oracle.com/javase/8/docs/api/java/time/package-summary.html) | Good choice when integrating with Java code or when you need Java 8 Time API compatibility. |
-| [`exposed-jodatime`](https://jetbrains.github.io/Exposed/api/exposed-jodatime/org.jetbrains.exposed.v1.jodatime/index.html)               | [Joda-Time](https://www.joda.org/joda-time/)                                            | Legacy support. Consider using newer modules for new projects.                              |
+| [`exposed-kotlin-datetime`](https://jetbrains.github.io/exposed-api-docs/exposed-kotlin-datetime/org.jetbrains.exposed.v1.datetime/index.html) | [`kotlinx-datetime`](https://kotlinlang.org/api/kotlinx-datetime/)                      | Modern Kotlin-first approach, recommended for new projects.                                 |
+| [`exposed-java-time`](https://jetbrains.github.io/exposed-api-docs/exposed-java-time/org.jetbrains.exposed.v1.javatime/index.html)             | [Java 8 Time](https://docs.oracle.com/javase/8/docs/api/java/time/package-summary.html) | Good choice when integrating with Java code or when you need Java 8 Time API compatibility. |
+| [`exposed-jodatime`](https://jetbrains.github.io/exposed-api-docs/exposed-jodatime/org.jetbrains.exposed.v1.jodatime/index.html)               | [Joda-Time](https://www.joda.org/joda-time/)                                            | Legacy support. Consider using newer modules for new projects.                              |
 
 ## Add a dependency {id="add-dependency"}
 
@@ -125,34 +125,34 @@ Each date-time module provides its own set of types. Select a module to see its 
 
 | Column type                                              | Database type              | Kotlin type                      | API                                                                                                                                                          |
 |----------------------------------------------------------|----------------------------|----------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [`date()`](#date-type)                                   | `DATE`                     | `kotlinx.datetime.LocalDate`     | [`date()`](https://jetbrains.github.io/Exposed/api/exposed-kotlin-datetime/org.jetbrains.exposed.v1.datetime/date.html)                                      |
-| [`time()`](#time-type)                                   | `TIME`                     | `kotlinx.datetime.LocalTime`     | [`time()`](https://jetbrains.github.io/Exposed/api/exposed-kotlin-datetime/org.jetbrains.exposed.v1.datetime/time.html)                                      |
-| [`datetime()`](#datetime-type)                           | `DATETIME`                 | `kotlinx.datetime.LocalDateTime` | [`datetime()`](https://jetbrains.github.io/Exposed/api/exposed-kotlin-datetime/org.jetbrains.exposed.v1.datetime/datetime.html)                              |
-| [`timestamp()`](#timestamp-type)                         | `TIMESTAMP`                | `kotlin.time.Instant`            | [`timestamp()`](https://jetbrains.github.io/Exposed/api/exposed-kotlin-datetime/org.jetbrains.exposed.v1.datetime/timestamp.html)                            |
-| [`timestampWithTimeZone()`](#timestampWithTimeZone-type) | `TIMESTAMP WITH TIME ZONE` | `java.time.OffsetDateTime`       | [`timestampWithTimeZone()`](https://jetbrains.github.io/Exposed/api/exposed-kotlin-datetime/org.jetbrains.exposed.v1.datetime/timestamp-with-time-zone.html) |
-| [`duration()`](#duration-type)                           | `BIGINT`                   | `kotlin.time.Duration`           | [`duration()`](https://jetbrains.github.io/Exposed/api/exposed-kotlin-datetime/org.jetbrains.exposed.v1.datetime/duration.html)                              |
+| [`date()`](#date-type)                                   | `DATE`                     | `kotlinx.datetime.LocalDate`     | [`date()`](https://jetbrains.github.io/exposed-api-docs/exposed-kotlin-datetime/org.jetbrains.exposed.v1.datetime/date.html)                                      |
+| [`time()`](#time-type)                                   | `TIME`                     | `kotlinx.datetime.LocalTime`     | [`time()`](https://jetbrains.github.io/exposed-api-docs/exposed-kotlin-datetime/org.jetbrains.exposed.v1.datetime/time.html)                                      |
+| [`datetime()`](#datetime-type)                           | `DATETIME`                 | `kotlinx.datetime.LocalDateTime` | [`datetime()`](https://jetbrains.github.io/exposed-api-docs/exposed-kotlin-datetime/org.jetbrains.exposed.v1.datetime/datetime.html)                              |
+| [`timestamp()`](#timestamp-type)                         | `TIMESTAMP`                | `kotlin.time.Instant`            | [`timestamp()`](https://jetbrains.github.io/exposed-api-docs/exposed-kotlin-datetime/org.jetbrains.exposed.v1.datetime/timestamp.html)                            |
+| [`timestampWithTimeZone()`](#timestampWithTimeZone-type) | `TIMESTAMP WITH TIME ZONE` | `java.time.OffsetDateTime`       | [`timestampWithTimeZone()`](https://jetbrains.github.io/exposed-api-docs/exposed-kotlin-datetime/org.jetbrains.exposed.v1.datetime/timestamp-with-time-zone.html) |
+| [`duration()`](#duration-type)                           | `BIGINT`                   | `kotlin.time.Duration`           | [`duration()`](https://jetbrains.github.io/exposed-api-docs/exposed-kotlin-datetime/org.jetbrains.exposed.v1.datetime/duration.html)                              |
 
 </tab>
 <tab title="exposed-java-time" group-key="exposed-java-time">
 
 | Column type                                              | Database type              | Java type                  | API                                                                                                                                                    |
 |----------------------------------------------------------|----------------------------|----------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [`date()`](#date-type)                                   | `DATE`                     | `java.time.LocalDate`      | [`date()`](https://jetbrains.github.io/Exposed/api/exposed-java-time/org.jetbrains.exposed.v1.javatime/date.html)                                      |
-| [`time()`](#time-type)                                   | `TIME`                     | `java.time.LocalTime`      | [`time()`](https://jetbrains.github.io/Exposed/api/exposed-java-time/org.jetbrains.exposed.v1.javatime/time.html)                                      |
-| [`datetime()`](#datetime-type)                           | `DATETIME`                 | `java.time.LocalDateTime`  | [`datetime()`](https://jetbrains.github.io/Exposed/api/exposed-java-time/org.jetbrains.exposed.v1.javatime/datetime.html)                              |
-| [`timestamp()`](#timestamp-type)                         | `TIMESTAMP`                | `java.time.Instant`        | [`timestamp()`](https://jetbrains.github.io/Exposed/api/exposed-java-time/org.jetbrains.exposed.v1.javatime/timestamp.html)                            |
-| [`timestampWithTimeZone()`](#timestampWithTimeZone-type) | `TIMESTAMP WITH TIME ZONE` | `java.time.OffsetDateTime` | [`timestampWithTimeZone()`](https://jetbrains.github.io/Exposed/api/exposed-java-time/org.jetbrains.exposed.v1.javatime/timestamp-with-time-zone.html) |
-| [`duration()`](#duration-type)                           | `BIGINT`                   | `java.time.Duration`       | [`duration()`](https://jetbrains.github.io/Exposed/api/exposed-java-time/org.jetbrains.exposed.v1.javatime/duration.html)                              |
+| [`date()`](#date-type)                                   | `DATE`                     | `java.time.LocalDate`      | [`date()`](https://jetbrains.github.io/exposed-api-docs/exposed-java-time/org.jetbrains.exposed.v1.javatime/date.html)                                      |
+| [`time()`](#time-type)                                   | `TIME`                     | `java.time.LocalTime`      | [`time()`](https://jetbrains.github.io/exposed-api-docs/exposed-java-time/org.jetbrains.exposed.v1.javatime/time.html)                                      |
+| [`datetime()`](#datetime-type)                           | `DATETIME`                 | `java.time.LocalDateTime`  | [`datetime()`](https://jetbrains.github.io/exposed-api-docs/exposed-java-time/org.jetbrains.exposed.v1.javatime/datetime.html)                              |
+| [`timestamp()`](#timestamp-type)                         | `TIMESTAMP`                | `java.time.Instant`        | [`timestamp()`](https://jetbrains.github.io/exposed-api-docs/exposed-java-time/org.jetbrains.exposed.v1.javatime/timestamp.html)                            |
+| [`timestampWithTimeZone()`](#timestampWithTimeZone-type) | `TIMESTAMP WITH TIME ZONE` | `java.time.OffsetDateTime` | [`timestampWithTimeZone()`](https://jetbrains.github.io/exposed-api-docs/exposed-java-time/org.jetbrains.exposed.v1.javatime/timestamp-with-time-zone.html) |
+| [`duration()`](#duration-type)                           | `BIGINT`                   | `java.time.Duration`       | [`duration()`](https://jetbrains.github.io/exposed-api-docs/exposed-java-time/org.jetbrains.exposed.v1.javatime/duration.html)                              |
 
 </tab>
 <tab title="exposed-jodatime" group-key="exposed-jodatime">
 
 | Column type                                              | Database type              | Joda-Time type            | API                                                                                                                                                   |
 |----------------------------------------------------------|----------------------------|---------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [`date()`](#date-type)                                   | `DATE`                     | `org.joda.time.DateTime`  | [`date()`](https://jetbrains.github.io/Exposed/api/exposed-jodatime/org.jetbrains.exposed.v1.jodatime/date.html)                                      |
-| [`time()`](#time-type)                                   | `TIME`                     | `org.joda.time.LocalTime` | [`time()`](https://jetbrains.github.io/Exposed/api/exposed-jodatime/org.jetbrains.exposed.v1.jodatime/time.html)                                      |
-| [`datetime()`](#datetime-type)                           | `DATETIME`                 | `org.joda.time.DateTime`  | [`datetime()`](https://jetbrains.github.io/Exposed/api/exposed-jodatime/org.jetbrains.exposed.v1.jodatime/datetime.html)                              |
-| [`timestampWithTimeZone()`](#timestampWithTimeZone-type) | `TIMESTAMP WITH TIME ZONE` | `org.joda.time.DateTime`  | [`timestampWithTimeZone()`](https://jetbrains.github.io/Exposed/api/exposed-jodatime/org.jetbrains.exposed.v1.jodatime/timestamp-with-time-zone.html) |
+| [`date()`](#date-type)                                   | `DATE`                     | `org.joda.time.DateTime`  | [`date()`](https://jetbrains.github.io/exposed-api-docs/exposed-jodatime/org.jetbrains.exposed.v1.jodatime/date.html)                                      |
+| [`time()`](#time-type)                                   | `TIME`                     | `org.joda.time.LocalTime` | [`time()`](https://jetbrains.github.io/exposed-api-docs/exposed-jodatime/org.jetbrains.exposed.v1.jodatime/time.html)                                      |
+| [`datetime()`](#datetime-type)                           | `DATETIME`                 | `org.joda.time.DateTime`  | [`datetime()`](https://jetbrains.github.io/exposed-api-docs/exposed-jodatime/org.jetbrains.exposed.v1.jodatime/datetime.html)                              |
+| [`timestampWithTimeZone()`](#timestampWithTimeZone-type) | `TIMESTAMP WITH TIME ZONE` | `org.joda.time.DateTime`  | [`timestampWithTimeZone()`](https://jetbrains.github.io/exposed-api-docs/exposed-jodatime/org.jetbrains.exposed.v1.jodatime/timestamp-with-time-zone.html) |
 
 </tab>
 </tabs>
@@ -483,7 +483,7 @@ Exposed provides the following expressions for retrieving the current date and t
 <deflist type="medium">
 <def id="CurrentDateKotlinDatetime">
 <title>
-<a href="https://jetbrains.github.io/Exposed/api/exposed-kotlin-datetime/org.jetbrains.exposed.v1.datetime/-current-date/index.html">
+<a href="https://jetbrains.github.io/exposed-api-docs/exposed-kotlin-datetime/org.jetbrains.exposed.v1.datetime/-current-date/index.html">
 <code>CurrentDate</code>
 </a>
 </title>
@@ -492,7 +492,7 @@ Returns the current date as `kotlinx.datetime.LocalDate`.
 </def>
 <def id="CurrentDateTimeKotlinDatetime">
 <title>
-<a href="https://jetbrains.github.io/Exposed/api/exposed-kotlin-datetime/org.jetbrains.exposed.v1.datetime/-current-date-time/index.html">
+<a href="https://jetbrains.github.io/exposed-api-docs/exposed-kotlin-datetime/org.jetbrains.exposed.v1.datetime/-current-date-time/index.html">
 <code>CurrentDateTime</code>
 </a>
 </title>
@@ -501,7 +501,7 @@ Returns the current date and time as `kotlinx.datetime.LocalDateTime`.
 </def>
 <def id="CurrentTimestampKotlinDatetime">
 <title>
-<a href="https://jetbrains.github.io/Exposed/api/exposed-kotlin-datetime/org.jetbrains.exposed.v1.datetime/-current-timestamp/index.html">
+<a href="https://jetbrains.github.io/exposed-api-docs/exposed-kotlin-datetime/org.jetbrains.exposed.v1.datetime/-current-timestamp/index.html">
 <code>CurrentTimestamp</code>
 </a>
 </title>
@@ -510,7 +510,7 @@ Returns the current date and time as `kotlin.time.Instant`.
 </def>
 <def id="CurrentTimestampWithTimeZoneKotlinDatetime">
 <title>
-<a href="https://jetbrains.github.io/Exposed/api/exposed-kotlin-datetime/org.jetbrains.exposed.v1.datetime/-current-timestamp-with-time-zone/index.html">
+<a href="https://jetbrains.github.io/exposed-api-docs/exposed-kotlin-datetime/org.jetbrains.exposed.v1.datetime/-current-timestamp-with-time-zone/index.html">
 <code>CurrentTimestampWithTimeZone</code>
 </a>
 </title>
@@ -524,7 +524,7 @@ Returns the current date and time with timezone as `java.time.OffsetDateTime`.
 <deflist type="medium">
 <def id="CurrentDateJavaTime">
 <title>
-<a href="https://jetbrains.github.io/Exposed/api/exposed-java-time/org.jetbrains.exposed.v1.javatime/-current-date/index.html">
+<a href="https://jetbrains.github.io/exposed-api-docs/exposed-java-time/org.jetbrains.exposed.v1.javatime/-current-date/index.html">
 <code>CurrentDate</code>
 </a>
 </title>
@@ -533,7 +533,7 @@ Returns the current date as `java.time.LocalDate`.
 </def>
 <def id="CurrentDateTimeJavaTime">
 <title>
-<a href="https://jetbrains.github.io/Exposed/api/exposed-java-time/org.jetbrains.exposed.v1.javatime/-current-date-time/index.html">
+<a href="https://jetbrains.github.io/exposed-api-docs/exposed-java-time/org.jetbrains.exposed.v1.javatime/-current-date-time/index.html">
 <code>CurrentDateTime</code>
 </a>
 </title>
@@ -542,7 +542,7 @@ Returns the current date and time as `java.time.LocalDateTime`.
 </def>
 <def id="CurrentTimestampJavaTime">
 <title>
-<a href="https://jetbrains.github.io/Exposed/api/exposed-java-time/org.jetbrains.exposed.v1.javatime/-current-timestamp/index.html">
+<a href="https://jetbrains.github.io/exposed-api-docs/exposed-java-time/org.jetbrains.exposed.v1.javatime/-current-timestamp/index.html">
 <code>CurrentTimestamp</code>
 </a>
 </title>
@@ -551,7 +551,7 @@ Returns the current date and time as `java.time.Instant`.
 </def>
 <def id="CurrentTimestampWithTimeZoneJavaTime">
 <title>
-<a href="https://jetbrains.github.io/Exposed/api/exposed-java-time/org.jetbrains.exposed.v1.javatime/-current-timestamp-with-time-zone/index.html">
+<a href="https://jetbrains.github.io/exposed-api-docs/exposed-java-time/org.jetbrains.exposed.v1.javatime/-current-timestamp-with-time-zone/index.html">
 <code>CurrentTimestampWithTimeZone</code>
 </a>
 </title>
@@ -565,7 +565,7 @@ Returns the current date and time with timezone as `java.time.OffsetDateTime`.
 <deflist type="medium">
 <def id="CurrentDateJodaTime">
 <title>
-<a href="https://jetbrains.github.io/Exposed/api/exposed-jodatime/org.jetbrains.exposed.v1.jodatime/-current-date/index.html">
+<a href="https://jetbrains.github.io/exposed-api-docs/exposed-jodatime/org.jetbrains.exposed.v1.jodatime/-current-date/index.html">
 <code>CurrentDate</code>
 </a>
 </title>
@@ -574,7 +574,7 @@ Returns the current date as `org.joda.time.DateTime`.
 </def>
 <def id="CurrentDateTimeJodaTime">
 <title>
-<a href="https://jetbrains.github.io/Exposed/api/exposed-jodatime/org.jetbrains.exposed.v1.jodatime/-current-date-time/index.html">
+<a href="https://jetbrains.github.io/exposed-api-docs/exposed-jodatime/org.jetbrains.exposed.v1.jodatime/-current-date-time/index.html">
 <code>CurrentDateTime</code>
 </a>
 </title>

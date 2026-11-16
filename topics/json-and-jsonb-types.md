@@ -13,9 +13,9 @@
 
 Exposed works together with the JSON serialization library of your choice by allowing column
 definitions that accept generic serializer and deserializer arguments through the
-[`json()`](https://jetbrains.github.io/Exposed/api/exposed-json/org.jetbrains.exposed.v1.json/json.html)
+[`json()`](https://jetbrains.github.io/exposed-api-docs/exposed-json/org.jetbrains.exposed.v1.json/json.html)
 and
-[`jsonb()`](https://jetbrains.github.io/Exposed/api/exposed-json/org.jetbrains.exposed.v1.json/jsonb.html)
+[`jsonb()`](https://jetbrains.github.io/exposed-api-docs/exposed-json/org.jetbrains.exposed.v1.json/jsonb.html)
 functions.
 
 Databases store JSON values in either text or binary format, so Exposed provides a separate type for each.
@@ -109,7 +109,7 @@ a type named `JSONB`.
 
 ### `json()` {id="json"}
 
-Use [`json()`](https://jetbrains.github.io/Exposed/api/exposed-json/org.jetbrains.exposed.v1.json/json.html) to define
+Use [`json()`](https://jetbrains.github.io/exposed-api-docs/exposed-json/org.jetbrains.exposed.v1.json/json.html) to define
 a column that stores JSON data in a text-based representation.
 
 When using `kotlinx.serialization`, pass the `Json` instance to the `jsonConfig` parameter:
@@ -120,7 +120,7 @@ val project = json<Project>("project", jsonConfig = format)
 
 ### `jsonb()` {id="jsonb"}
 
-Use the [`jsonb()`](https://jetbrains.github.io/Exposed/api/exposed-json/org.jetbrains.exposed.v1.json/jsonb.html) to 
+Use the [`jsonb()`](https://jetbrains.github.io/exposed-api-docs/exposed-json/org.jetbrains.exposed.v1.json/jsonb.html) to 
 define a column for JSON data that the database can store in a binary representation, where supported.
 
 When using `kotlinx.serialization`, pass the `Json` instance to the `jsonConfig` parameter:
@@ -209,7 +209,7 @@ use [`.castToJson()`](#cast-to-json).
 
 ### Extract data
 
-Use the [`.extract()`](https://jetbrains.github.io/Exposed/api/exposed-json/org.jetbrains.exposed.v1.json/extract.html)
+Use the [`.extract()`](https://jetbrains.github.io/exposed-api-docs/exposed-json/org.jetbrains.exposed.v1.json/extract.html)
 function to extract a value from a JSON expression at a specific path. You can extract the result as JSON or as a scalar
 value of the specified type.
 
@@ -225,7 +225,7 @@ don't include `$` in the path you pass to `.extract()`. For example, in MySQL, p
 ### Check if data exists
 
 To check whether data exists within a JSON expression, use the
-[`.exists()`](https://jetbrains.github.io/Exposed/api/exposed-json/org.jetbrains.exposed.v1.json/exists.html)
+[`.exists()`](https://jetbrains.github.io/exposed-api-docs/exposed-json/org.jetbrains.exposed.v1.json/exists.html)
 function:
 
 ```kotlin
@@ -241,7 +241,7 @@ Some databases also support filter expressions and optional variables in JSON pa
 ### Check if JSON contains an expression
 
 To check whether a JSON expression contains a value, use the
-[`.contains()`](https://jetbrains.github.io/Exposed/api/exposed-json/org.jetbrains.exposed.v1.json/contains.html)
+[`.contains()`](https://jetbrains.github.io/exposed-api-docs/exposed-json/org.jetbrains.exposed.v1.json/contains.html)
 function:
 
 ```kotlin
@@ -256,7 +256,7 @@ On supported databases, you can also limit the check to a specific JSON path:
 
 ### Cast data to JSON type {id="cast-to-json"}
 
-Use the [`.castToJson()`](https://jetbrains.github.io/Exposed/api/exposed-json/org.jetbrains.exposed.v1.json/cast-to-json.html)
+Use the [`.castToJson()`](https://jetbrains.github.io/exposed-api-docs/exposed-json/org.jetbrains.exposed.v1.json/cast-to-json.html)
 function to cast other supported types, such as JSONB, to JSON:
 
 ```kotlin

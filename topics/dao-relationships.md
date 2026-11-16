@@ -30,9 +30,9 @@ mechanisms to query and manipulate these associations. There are four ways entit
 
 <tldr>
 
-**JDBC**: [`referencedOn()`](https://jetbrains.github.io/Exposed/api/exposed-dao/org.jetbrains.exposed.v1.dao/-entity-class/referenced-on.html)
+**JDBC**: [`referencedOn()`](https://jetbrains.github.io/exposed-api-docs/exposed-dao/org.jetbrains.exposed.v1.dao/-entity-class/referenced-on.html)
 
-**R2DBC**: [`referencedOn()`](https://jetbrains.github.io/Exposed/api/exposed-dao-r2dbc/org.jetbrains.exposed.v1.dao.r2dbc/-entity-class/referenced-on.html)
+**R2DBC**: [`referencedOn()`](https://jetbrains.github.io/exposed-api-docs/exposed-dao-r2dbc/org.jetbrains.exposed.v1.dao.r2dbc/-entity-class/referenced-on.html)
 
 </tldr>
 
@@ -65,7 +65,7 @@ many-to-one relationship.
 You can implement this relationship by using a reference column in the child table
 (`UserRatingsTable`) that links to the parent table (`UsersTable`).
 
-To create a  reference column, use the [`reference()`](https://jetbrains.github.io/Exposed/api/exposed-core/org.jetbrains.exposed.v1.core/-table/reference.html)
+To create a  reference column, use the [`reference()`](https://jetbrains.github.io/exposed-api-docs/exposed-core/org.jetbrains.exposed.v1.core/-table/reference.html)
 function:
 
 ```kotlin
@@ -122,9 +122,9 @@ To retrieve the referenced film from a `UserRatingEntity`, use the syntax approp
 
 <tldr>
 
-**JDBC**: [`referrersOn()`](https://jetbrains.github.io/Exposed/api/exposed-dao/org.jetbrains.exposed.v1.dao/-entity-class/referrers-on.html)
+**JDBC**: [`referrersOn()`](https://jetbrains.github.io/exposed-api-docs/exposed-dao/org.jetbrains.exposed.v1.dao/-entity-class/referrers-on.html)
 
-**R2DBC**: [`referrersOn()`](https://jetbrains.github.io/Exposed/api/exposed-dao-r2dbc/org.jetbrains.exposed.v1.dao.r2dbc/-entity-class/referrers-on.html)
+**R2DBC**: [`referrersOn()`](https://jetbrains.github.io/exposed-api-docs/exposed-dao-r2dbc/org.jetbrains.exposed.v1.dao.r2dbc/-entity-class/referrers-on.html)
 
 </tldr>
 
@@ -171,9 +171,9 @@ You can then access this field on an entity object:
 
 <tldr>
 
-**JDBC**: [`backReferencedOn()`](https://jetbrains.github.io/Exposed/api/exposed-dao/org.jetbrains.exposed.v1.dao/-entity-class/back-referenced-on.html)
+**JDBC**: [`backReferencedOn()`](https://jetbrains.github.io/exposed-api-docs/exposed-dao/org.jetbrains.exposed.v1.dao/-entity-class/back-referenced-on.html)
 
-**R2DBC**: [`backReferencedOn()`](https://jetbrains.github.io/Exposed/api/exposed-dao-r2dbc/org.jetbrains.exposed.v1.dao.r2dbc/-entity-class/back-referenced-on.html)
+**R2DBC**: [`backReferencedOn()`](https://jetbrains.github.io/exposed-api-docs/exposed-dao-r2dbc/org.jetbrains.exposed.v1.dao.r2dbc/-entity-class/back-referenced-on.html)
 
 </tldr>
 
@@ -207,9 +207,9 @@ user1.rating()
 
 <tldr>
 
-**JDBC**: [`optionalReferencedOn()`](https://jetbrains.github.io/Exposed/api/exposed-dao/org.jetbrains.exposed.v1.dao/-entity-class/optional-referenced-on.html)
+**JDBC**: [`optionalReferencedOn()`](https://jetbrains.github.io/exposed-api-docs/exposed-dao/org.jetbrains.exposed.v1.dao/-entity-class/optional-referenced-on.html)
 
-**R2DBC**: [`optionalReferencedOn()`](https://jetbrains.github.io/Exposed/api/exposed-dao-r2dbc/org.jetbrains.exposed.v1.dao.r2dbc/-entity-class/optional-referenced-on.html)
+**R2DBC**: [`optionalReferencedOn()`](https://jetbrains.github.io/exposed-api-docs/exposed-dao-r2dbc/org.jetbrains.exposed.v1.dao.r2dbc/-entity-class/optional-referenced-on.html)
 
 </tldr>
 
@@ -217,7 +217,7 @@ In Exposed, you can also add an optional reference.
 
 For example, if you want to include anonymous user ratings to your table, you can do so by setting
 the reference field as optional using the
-[`optReference()`](https://jetbrains.github.io/Exposed/api/exposed-core/org.jetbrains.exposed.v1.core/-table/opt-reference.html)
+[`optReference()`](https://jetbrains.github.io/exposed-api-docs/exposed-core/org.jetbrains.exposed.v1.core/-table/opt-reference.html)
 function in your table definition:
 
 ```kotlin
@@ -247,9 +247,9 @@ In your entity definition, use and `optionalReferencedOn` to register the option
 
 <tldr>
 
-**JDBC**: [`orderBy()`](https://jetbrains.github.io/Exposed/api/exposed-dao/org.jetbrains.exposed.v1.dao/-referrers/order-by.html)
+**JDBC**: [`orderBy()`](https://jetbrains.github.io/exposed-api-docs/exposed-dao/org.jetbrains.exposed.v1.dao/-referrers/order-by.html)
 
-**R2DBC**: [`orderBy()`](https://jetbrains.github.io/Exposed/api/exposed-dao-r2dbc/org.jetbrains.exposed.v1.dao.r2dbc/-referrers/order-by.html)
+**R2DBC**: [`orderBy()`](https://jetbrains.github.io/exposed-api-docs/exposed-dao-r2dbc/org.jetbrains.exposed.v1.dao.r2dbc/-referrers/order-by.html)
 
 </tldr>
 
@@ -277,9 +277,9 @@ the `orderBy()` function is chained after `referrersOn()`:
 
 <tldr>
 
-**JDBC**: [`via()`](https://jetbrains.github.io/Exposed/api/exposed-dao/org.jetbrains.exposed.v1.dao/-entity/via.html)
+**JDBC**: [`via()`](https://jetbrains.github.io/exposed-api-docs/exposed-dao/org.jetbrains.exposed.v1.dao/-entity/via.html)
 
-**R2DBC**: [`via()`](https://jetbrains.github.io/Exposed/api/exposed-dao-r2dbc/org.jetbrains.exposed.v1.dao/-entity/via.html)
+**R2DBC**: [`via()`](https://jetbrains.github.io/exposed-api-docs/exposed-dao-r2dbc/org.jetbrains.exposed.v1.dao/-entity/via.html)
 
 </tldr>
 
@@ -496,9 +496,9 @@ These overloads will automatically resolve the foreign key constraint associated
 
 <tldr>
 
-**JDBC**: [`load()`](https://jetbrains.github.io/Exposed/api/exposed-dao/org.jetbrains.exposed.v1.dao/load.html)
+**JDBC**: [`load()`](https://jetbrains.github.io/exposed-api-docs/exposed-dao/org.jetbrains.exposed.v1.dao/load.html)
 
-**R2DBC**: [`load()`](https://jetbrains.github.io/Exposed/api/exposed-dao-r2dbc/org.jetbrains.exposed.v1.dao.r2dbc/load.html)
+**R2DBC**: [`load()`](https://jetbrains.github.io/exposed-api-docs/exposed-dao-r2dbc/org.jetbrains.exposed.v1.dao.r2dbc/load.html)
 
 </tldr>
 
@@ -533,9 +533,9 @@ reference you could do the following:
 
 <tldr>
 
-**JDBC**: [`.with()`](https://jetbrains.github.io/Exposed/api/exposed-dao/org.jetbrains.exposed.v1.dao/with.html)
+**JDBC**: [`.with()`](https://jetbrains.github.io/exposed-api-docs/exposed-dao/org.jetbrains.exposed.v1.dao/with.html)
 
-**R2DBC**: [`.with()`](https://jetbrains.github.io/Exposed/api/exposed-dao-r2dbc/org.jetbrains.exposed.v1.dao.r2dbc/with.html)
+**R2DBC**: [`.with()`](https://jetbrains.github.io/exposed-api-docs/exposed-dao-r2dbc/org.jetbrains.exposed.v1.dao.r2dbc/with.html)
 
 </tldr>
 
@@ -561,7 +561,7 @@ Some database drivers do not load text content immediately due to performance an
 This means that you can obtain the column value only within the open transaction.
 
 To make content available outside the transaction, use the
-[`eagerLoading`](https://jetbrains.github.io/Exposed/api/exposed-core/org.jetbrains.exposed.v1.core/-text-column-type/eager-loading.html)
+[`eagerLoading`](https://jetbrains.github.io/exposed-api-docs/exposed-core/org.jetbrains.exposed.v1.core/-text-column-type/eager-loading.html)
 parameter in your field definition:
 
 ```kotlin

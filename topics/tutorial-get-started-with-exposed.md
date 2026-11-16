@@ -177,7 +177,7 @@ dependencies {
 ## Configure a database connection {id="configure-db-connection"}
 
 Whenever you access a database using Exposed, you start by obtaining a connection and creating a transaction.
-To configure the database connection, use the [`Database.connect()`](https://jetbrains.github.io/Exposed/api/exposed-jdbc/org.jetbrains.exposed.v1.jdbc/-database/-companion/connect.html)
+To configure the database connection, use the [`Database.connect()`](https://jetbrains.github.io/exposed-api-docs/exposed-jdbc/org.jetbrains.exposed.v1.jdbc/-database/-companion/connect.html)
 function.
 
 <procedure id="config-db-connection-procedure">
@@ -225,7 +225,7 @@ You're now ready to define your data model and engage with the database using Ex
 
 ## Define a table object {id="define-table-object"}
 
-In Exposed, a database table is represented by an object inherited from the [`Table`](https://jetbrains.github.io/Exposed/api/exposed-core/org.jetbrains.exposed.v1.core/-table/index.html)
+In Exposed, a database table is represented by an object inherited from the [`Table`](https://jetbrains.github.io/exposed-api-docs/exposed-core/org.jetbrains.exposed.v1.core/-table/index.html)
 class.
 To define the table object, follow the steps below.
 
@@ -272,7 +272,7 @@ With Exposed’s DSL API, you can interact with a database using a type-safe syn
 Before you start executing database operations, you must open a
 <emphasis>transaction</emphasis>.
 
-A [transaction](Transactions.md) is represented by an instance of the [`Transaction`](https://jetbrains.github.io/Exposed/api/exposed-core/org.jetbrains.exposed.v1.core/-transaction/index.html)
+A [transaction](Transactions.md) is represented by an instance of the [`Transaction`](https://jetbrains.github.io/exposed-api-docs/exposed-core/org.jetbrains.exposed.v1.core/-transaction/index.html)
 class, within which you can define and manipulate data using its lambda function. Exposed will automatically manage the
 opening and closing of the transaction in the background, ensuring seamless operation.
 {id="transaction-definition"}
@@ -287,7 +287,7 @@ Navigate back to the <path>App.kt</path> file and add the following transaction 
 {src="get-started-with-exposed/src/main/kotlin/org/example/App.kt" include-lines="4-20,26-44,57-59"}
 
 First, you create the tasks table using the `SchemaUtils.create()` function.
-The [`SchemaUtils`](https://jetbrains.github.io/Exposed/api/exposed-jdbc/org.jetbrains.exposed.v1.jdbc/-schema-utils/index.html)
+The [`SchemaUtils`](https://jetbrains.github.io/exposed-api-docs/exposed-jdbc/org.jetbrains.exposed.v1.jdbc/-schema-utils/index.html)
 object holds utility methods for creating, altering, and dropping database objects.
 
 Once the table has been created, you use the `Table` extension function `insert()`
@@ -309,7 +309,7 @@ INSERT INTO TASKS ("name", DESCRIPTION, COMPLETED)
 ```
 {noinject="true"}
 
-Because the `insert()` function returns an [`InsertStatement`](https://jetbrains.github.io/Exposed/api/exposed-core/org.jetbrains.exposed.v1.core.statements/-insert-statement/index.html),
+Because the `insert()` function returns an [`InsertStatement`](https://jetbrains.github.io/exposed-api-docs/exposed-core/org.jetbrains.exposed.v1.core.statements/-insert-statement/index.html),
 by using the `get()` method after the `insert` operation you retrieve the
 auto-incremented `id` value of the newly added row.
 

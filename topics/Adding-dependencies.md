@@ -266,7 +266,7 @@ adds a JDBC driver for the H2 database:
 
 ## Add a logging dependency
 
-To be able to see logs from [`StdOutSqlLogger`](https://jetbrains.github.io/Exposed/api/exposed-core/org.jetbrains.exposed.v1.core/-std-out-sql-logger/index.html), add a logging dependency:
+To be able to see logs from [`StdOutSqlLogger`](https://jetbrains.github.io/exposed-api-docs/exposed-core/org.jetbrains.exposed.v1.core/-std-out-sql-logger/index.html), add a logging dependency:
 
 <tabs>
   <tab title="Kotlin Gradle">

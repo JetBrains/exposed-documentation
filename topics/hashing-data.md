@@ -33,7 +33,7 @@ runtime dependency:
 
 ## Basic usage
 
-To create a hashed column, apply the [`.hashed()`](https://jetbrains.github.io/Exposed/api/exposed-crypt/org.jetbrains.exposed.v1.crypt/hashed.html)
+To create a hashed column, apply the [`.hashed()`](https://jetbrains.github.io/exposed-api-docs/exposed-crypt/org.jetbrains.exposed.v1.crypt/hashed.html)
 function to a character column:
 
 ```kotlin
@@ -42,7 +42,7 @@ object Users : IntIdTable() {
 }
 ```
 
-The `.hashed()` function changes the Kotlin type of the column from `String` to [`Hashed`](https://jetbrains.github.io/Exposed/api/exposed-crypt/org.jetbrains.exposed.v1.crypt/-hashed/index.html).
+The `.hashed()` function changes the Kotlin type of the column from `String` to [`Hashed`](https://jetbrains.github.io/exposed-api-docs/exposed-crypt/org.jetbrains.exposed.v1.crypt/-hashed/index.html).
 
 ## Supported algorithms
 
@@ -51,10 +51,10 @@ supported `Hasher` implementations:
 
 | Hasher                                                                                                                            | Algorithm |
 |-----------------------------------------------------------------------------------------------------------------------------------|-----------|
-| [`BCryptHasher`](https://jetbrains.github.io/Exposed/api/exposed-crypt/org.jetbrains.exposed.v1.crypt/-b-crypt-hasher/index.html) | `bcrypt`  |
-| [`Argon2Hasher`](https://jetbrains.github.io/Exposed/api/exposed-crypt/org.jetbrains.exposed.v1.crypt/-argon2-hasher/index.html)  | `Argon2`  |
-| [`Pbkdf2Hasher`](https://jetbrains.github.io/Exposed/api/exposed-crypt/org.jetbrains.exposed.v1.crypt/-pbkdf2-hasher/index.html)  | `PBKDF2`  |
-| [`SCryptHasher`](https://jetbrains.github.io/Exposed/api/exposed-crypt/org.jetbrains.exposed.v1.crypt/-s-crypt-hasher/index.html) | `scrypt`  |
+| [`BCryptHasher`](https://jetbrains.github.io/exposed-api-docs/exposed-crypt/org.jetbrains.exposed.v1.crypt/-b-crypt-hasher/index.html) | `bcrypt`  |
+| [`Argon2Hasher`](https://jetbrains.github.io/exposed-api-docs/exposed-crypt/org.jetbrains.exposed.v1.crypt/-argon2-hasher/index.html)  | `Argon2`  |
+| [`Pbkdf2Hasher`](https://jetbrains.github.io/exposed-api-docs/exposed-crypt/org.jetbrains.exposed.v1.crypt/-pbkdf2-hasher/index.html)  | `PBKDF2`  |
+| [`SCryptHasher`](https://jetbrains.github.io/exposed-api-docs/exposed-crypt/org.jetbrains.exposed.v1.crypt/-s-crypt-hasher/index.html) | `scrypt`  |
 
 To use another hashing algorithm or customize its parameters,
 create a `Hasher` and pass it to the `.hashed()` function:
@@ -89,14 +89,14 @@ For `Argon2Hasher`, you can configure parameters such as memory usage, iteration
 ```
 {src="exposed-hashing-data/src/main/kotlin/org/example/tables/UsersTable.kt" include-symbol="pbkdf2Hasher"}
 
-> For a complete list of the available configuration options, refer to [the API documentation](https://jetbrains.github.io/Exposed/api/exposed-crypt/org.jetbrains.exposed.v1.crypt/index.html).
+> For a complete list of the available configuration options, refer to [the API documentation](https://jetbrains.github.io/exposed-api-docs/exposed-crypt/org.jetbrains.exposed.v1.crypt/index.html).
 > 
 {style="tip"}
 
 ## Use a Spring Security password encoder
 
 If your application already uses a [Spring Security `PasswordEncoder`](https://docs.spring.io/spring-security/reference/features/authentication/password-storage.html#authentication-password-storage),
-wrap it with [`PasswordEncoderHasher`](https://jetbrains.github.io/Exposed/api/exposed-crypt/org.jetbrains.exposed.v1.crypt/-password-encoder-hasher/index.html) to
+wrap it with [`PasswordEncoderHasher`](https://jetbrains.github.io/exposed-api-docs/exposed-crypt/org.jetbrains.exposed.v1.crypt/-password-encoder-hasher/index.html) to
 adapt it to the `Hasher` type:
 
 ```kotlin
@@ -119,8 +119,8 @@ Use the configured `Hasher` to hash a plaintext value before storing it:
 ```
 {src="exposed-hashing-data/src/main/kotlin/org/example/App.kt" include-lines="28,30-31"}
 
-The [`.hash()`](https://jetbrains.github.io/Exposed/api/exposed-crypt/org.jetbrains.exposed.v1.crypt/hash.html) function
-returns a [`Hashed`](https://jetbrains.github.io/Exposed/api/exposed-crypt/org.jetbrains.exposed.v1.crypt/-hashed/index.html)
+The [`.hash()`](https://jetbrains.github.io/exposed-api-docs/exposed-crypt/org.jetbrains.exposed.v1.crypt/hash.html) function
+returns a [`Hashed`](https://jetbrains.github.io/exposed-api-docs/exposed-crypt/org.jetbrains.exposed.v1.crypt/-hashed/index.html)
 value containing the encoded hash.
 
 > Hashing is [_salted_](https://en.wikipedia.org/wiki/Salt_(cryptography)), so hashing the same plaintext value more than
@@ -130,7 +130,7 @@ value containing the encoded hash.
 
 ## Verify a value
 
-To verify a plaintext value, use the [`.matches()`](https://jetbrains.github.io/Exposed/api/exposed-crypt/org.jetbrains.exposed.v1.crypt/-hashed/matches.html)
+To verify a plaintext value, use the [`.matches()`](https://jetbrains.github.io/exposed-api-docs/exposed-crypt/org.jetbrains.exposed.v1.crypt/-hashed/matches.html)
 function on the stored `Hashed` value:
 
 ```kotlin

@@ -50,7 +50,7 @@ To use Exposed with Spring Boot 4, add the `%artifact_name%` artifact to your bu
 
 <include from="lib.topic" element-id="add-dependency"/>
 
-This starter includes the latest version of Exposed and its custom [`SpringTransactionManager`](https://jetbrains.github.io/Exposed/api/spring7-transaction/org.jetbrains.exposed.v1.spring7.transaction/-spring-transaction-manager/index.html)
+This starter includes the latest version of Exposed and its custom [`SpringTransactionManager`](https://jetbrains.github.io/exposed-api-docs/spring7-transaction/org.jetbrains.exposed.v1.spring7.transaction/-spring-transaction-manager/index.html)
 class from the `spring7-transaction` library along with the [Spring Boot Starter JDBC](http://mvnrepository.com/artifact/org.springframework.boot/spring-boot-starter-jdbc).
 
 ### Spring Boot 3
@@ -105,7 +105,7 @@ You can apply the autoconfiguration directly to the class annotated with `@Sprin
 
 ### Customize Exposed behavior {id="custom-config"}
 
-To customize the default Exposed behavior, register a [`DatabaseConfig`](https://jetbrains.github.io/Exposed/api/exposed-spring-boot4-starter/org.jetbrains.exposed.v1.spring.boot4.autoconfigure/-exposed-auto-configuration/database-config.html)
+To customize the default Exposed behavior, register a [`DatabaseConfig`](https://jetbrains.github.io/exposed-api-docs/exposed-spring-boot4-starter/org.jetbrains.exposed.v1.spring.boot4.autoconfigure/-exposed-auto-configuration/database-config.html)
 bean:
 
 ```kotlin
@@ -246,7 +246,7 @@ by default when `@Transactional` does not specify a manager.
 You can build a GraalVM native image of a Spring Boot application that uses the Exposed Spring starter without 
 additional configuration.
 
-The starter contributes the required runtime hints through the [`ExposedAotContribution`](https://jetbrains.github.io/Exposed/api/exposed-spring-boot4-starter/org.jetbrains.exposed.v1.spring.boot4/-exposed-aot-contribution/index.html)
+The starter contributes the required runtime hints through the [`ExposedAotContribution`](https://jetbrains.github.io/exposed-api-docs/exposed-spring-boot4-starter/org.jetbrains.exposed.v1.spring.boot4/-exposed-aot-contribution/index.html)
 class, which enables compatibility with Spring Boot’s AOT (Ahead-of-Time) processing.
 
 ### AOT limitations

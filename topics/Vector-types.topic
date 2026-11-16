@@ -22,7 +22,7 @@
     <chapter title="Supported types" id="supported-types">
         <p>
             The <code>exposed-core</code> module supports three main ways to define vector columns using the
-            <a href="https://jetbrains.github.io/Exposed/api/exposed-core/org.jetbrains.exposed.v1.core/-table/vector.html">
+            <a href="https://jetbrains.github.io/exposed-api-docs/exposed-core/org.jetbrains.exposed.v1.core/-table/vector.html">
                 <code>.vector()</code>
             </a>
             method:

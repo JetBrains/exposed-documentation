@@ -20,7 +20,7 @@ CRUD (Create, Read, Update, Delete) are the four basic operations supported by a
 to perform SQL CRUD operations using Exposed's DAO (Data Access Object) API.
 
 These operations can be performed directly through the methods and properties of the
-[`EntityClass`](https://jetbrains.github.io/Exposed/api/exposed-dao/org.jetbrains.exposed.v1.dao/-entity-class/index.html)
+[`EntityClass`](https://jetbrains.github.io/exposed-api-docs/exposed-dao/org.jetbrains.exposed.v1.dao/-entity-class/index.html)
 associated with the table. For more information, see [Entity definition](dao-entity-definition.md).
 
 <include from="lib.topic" element-id="r2dbc-dao-experimental-note" />
@@ -31,9 +31,9 @@ associated with the table. For more information, see [Entity definition](dao-ent
 
 <tldr>
 
-**JDBC**: [`.new()`](https://jetbrains.github.io/Exposed/api/exposed-dao/org.jetbrains.exposed.v1.dao/-entity-class/new.html)
+**JDBC**: [`.new()`](https://jetbrains.github.io/exposed-api-docs/exposed-dao/org.jetbrains.exposed.v1.dao/-entity-class/new.html)
 
-**R2DBC**: [`.new()`](https://jetbrains.github.io/Exposed/api/exposed-dao/org.jetbrains.exposed.v1.dao.r2dbc/-entity-class/new.html)
+**R2DBC**: [`.new()`](https://jetbrains.github.io/exposed-api-docs/exposed-dao/org.jetbrains.exposed.v1.dao.r2dbc/-entity-class/new.html)
 
 </tldr>
 
@@ -58,7 +58,7 @@ explicitly call the `flushCache()` function, when another statement is executed 
 
 <primary-label ref="r2dbc" />
 
-With R2DBC, you can use the [`.newSuspend()`](https://jetbrains.github.io/Exposed/api/exposed-dao/org.jetbrains.exposed.v1.dao.r2dbc/-entity-class/newSuspend.html)
+With R2DBC, you can use the [`.newSuspend()`](https://jetbrains.github.io/exposed-api-docs/exposed-dao/org.jetbrains.exposed.v1.dao.r2dbc/-entity-class/newSuspend.html)
 function when you need the insert to be flushed before the function returns:
 
 ```kotlin
@@ -97,7 +97,7 @@ To provide a manual `id` value to a new entity, pass the value as an argument to
 
 If the entity is a `CompositeEntity`, the ID value can be constructed by creating a component column-to-value association
 using the
-[`CompositeID`](https://jetbrains.github.io/Exposed/api/exposed-core/org.jetbrains.exposed.v1.core.dao.id/-composite-i-d/index.html)
+[`CompositeID`](https://jetbrains.github.io/exposed-api-docs/exposed-core/org.jetbrains.exposed.v1.core.dao.id/-composite-i-d/index.html)
 class:
 
 <tabs group="connectivity">
@@ -180,9 +180,9 @@ To read a value from a property, simply access it as you would with any property
 
 <tldr>
 
-**JDBC**: [`.all()`](https://jetbrains.github.io/Exposed/api/exposed-dao/org.jetbrains.exposed.v1.dao/-entity-class/all.html)
+**JDBC**: [`.all()`](https://jetbrains.github.io/exposed-api-docs/exposed-dao/org.jetbrains.exposed.v1.dao/-entity-class/all.html)
 
-**R2DBC**: [`.all()`](https://jetbrains.github.io/Exposed/api/exposed-dao-r2dbc/org.jetbrains.exposed.v1.dao.r2dbc/-entity-class/all.html)
+**R2DBC**: [`.all()`](https://jetbrains.github.io/exposed-api-docs/exposed-dao-r2dbc/org.jetbrains.exposed.v1.dao.r2dbc/-entity-class/all.html)
 
 </tldr>
 
@@ -198,9 +198,9 @@ Calling the `.all()` function flushes all scheduled entity inserts and updates.
 
 <tldr>
 
-**JDBC**: [`.find()`](https://jetbrains.github.io/Exposed/api/exposed-dao/org.jetbrains.exposed.v1.dao/-entity-class/find.html)
+**JDBC**: [`.find()`](https://jetbrains.github.io/exposed-api-docs/exposed-dao/org.jetbrains.exposed.v1.dao/-entity-class/find.html)
 
-**R2DBC**: [`.find()`](https://jetbrains.github.io/Exposed/api/exposed-dao-r2dbc/org.jetbrains.exposed.v1.dao.r2dbc/-entity-class/find.html)
+**R2DBC**: [`.find()`](https://jetbrains.github.io/exposed-api-docs/exposed-dao-r2dbc/org.jetbrains.exposed.v1.dao.r2dbc/-entity-class/find.html)
 
 </tldr>
 
@@ -228,9 +228,9 @@ To get all the entity instances that conform to the conditional expression, use 
 
 <tldr>
 
-**JDBC**: [`.findById()`](https://jetbrains.github.io/Exposed/api/exposed-dao/org.jetbrains.exposed.v1.dao/-entity-class/find-by-id.html)
+**JDBC**: [`.findById()`](https://jetbrains.github.io/exposed-api-docs/exposed-dao/org.jetbrains.exposed.v1.dao/-entity-class/find-by-id.html)
 
-**R2DBC**: [`.findById()`](https://jetbrains.github.io/Exposed/api/exposed-dao-r2dbc/org.jetbrains.exposed.v1.dao.r2dbc/-entity-class/find-by-id.html)
+**R2DBC**: [`.findById()`](https://jetbrains.github.io/exposed-api-docs/exposed-dao-r2dbc/org.jetbrains.exposed.v1.dao.r2dbc/-entity-class/find-by-id.html)
 
 </tldr>
 
@@ -264,9 +264,9 @@ The SQL query would result in something like the following:
 
 <tldr>
 
-**JDBC**: [`.wrapRows()`](https://jetbrains.github.io/Exposed/api/exposed-dao/org.jetbrains.exposed.v1.dao/-entity-class/wrap-rows.html)
+**JDBC**: [`.wrapRows()`](https://jetbrains.github.io/exposed-api-docs/exposed-dao/org.jetbrains.exposed.v1.dao/-entity-class/wrap-rows.html)
 
-**R2DBC**: [`.wrapRows()`](https://jetbrains.github.io/Exposed/api/exposed-dao-r2dbc/org.jetbrains.exposed.v1.dao.r2dbc/-entity-class/wrap-rows.html)
+**R2DBC**: [`.wrapRows()`](https://jetbrains.github.io/exposed-api-docs/exposed-dao-r2dbc/org.jetbrains.exposed.v1.dao.r2dbc/-entity-class/wrap-rows.html)
 
 </tldr>
 
@@ -290,10 +290,10 @@ The resulting `users` collection contains `UserEntity` instances corresponding t
 The `.all()` function returns all entity instances associated with the invoking entity class. The type returned by
 `.all()` differs between JDBC and R2DBC:
 
-* With JDBC, the `.all()` function returns a [`SizedIterable`](https://jetbrains.github.io/Exposed/api/exposed-jdbc/org.jetbrains.exposed.v1.jdbc/-sized-iterable/index.html)
+* With JDBC, the `.all()` function returns a [`SizedIterable`](https://jetbrains.github.io/exposed-api-docs/exposed-jdbc/org.jetbrains.exposed.v1.jdbc/-sized-iterable/index.html)
   which implements Kotlin's `Iterable` interface. This allows you to call any sorting methods from the [Kotlin standard library](https://kotlinlang.org/api/core/kotlin-stdlib/)
   directly.
-* With R2DBC, the `.all()` function returns a [`SizedIterable`](https://jetbrains.github.io/Exposed/api/exposed-r2dbc/org.jetbrains.exposed.v1.r2dbc/-sized-iterable/index.html)
+* With R2DBC, the `.all()` function returns a [`SizedIterable`](https://jetbrains.github.io/exposed-api-docs/exposed-r2dbc/org.jetbrains.exposed.v1.r2dbc/-sized-iterable/index.html)
   that extends `kotlinx.coroutines.flow.Flow`. This requires you to collect the results into a collection before using
   any sorting operators.
 
@@ -362,9 +362,9 @@ database. The change is flushed to the database at the end of the transaction or
 
 <tldr>
 
-**JDBC**: [`.findByIdAndUpdate()`](https://jetbrains.github.io/Exposed/api/exposed-dao/org.jetbrains.exposed.v1.dao/-entity-class/find-by-id-and-update.html)
+**JDBC**: [`.findByIdAndUpdate()`](https://jetbrains.github.io/exposed-api-docs/exposed-dao/org.jetbrains.exposed.v1.dao/-entity-class/find-by-id-and-update.html)
 
-**R2DBC**: [`.findByIdAndUpdate()`](https://jetbrains.github.io/Exposed/api/exposed-dao-r2dbc/org.jetbrains.exposed.v1.dao.r2dbc/-entity-class/find-by-id-and-update.html)
+**R2DBC**: [`.findByIdAndUpdate()`](https://jetbrains.github.io/exposed-api-docs/exposed-dao-r2dbc/org.jetbrains.exposed.v1.dao.r2dbc/-entity-class/find-by-id-and-update.html)
 
 </tldr>
 
@@ -378,9 +378,9 @@ To search for an entity by its ID and apply an update, use the `.findByIdAndUpda
 
 <tldr>
 
-**JDBC**: [`.findSingleByAndUpdate()`](https://jetbrains.github.io/Exposed/api/exposed-dao/org.jetbrains.exposed.v1.dao/-entity-class/find-single-by-and-update.html)
+**JDBC**: [`.findSingleByAndUpdate()`](https://jetbrains.github.io/exposed-api-docs/exposed-dao/org.jetbrains.exposed.v1.dao/-entity-class/find-single-by-and-update.html)
 
-**R2DBC**: [`.findSingleByAndUpdate()`](https://jetbrains.github.io/Exposed/api/exposed-dao-r2dbc/org.jetbrains.exposed.v1.dao.r2dbc/-entity-class/find-single-by-and-update.html)
+**R2DBC**: [`.findSingleByAndUpdate()`](https://jetbrains.github.io/exposed-api-docs/exposed-dao-r2dbc/org.jetbrains.exposed.v1.dao.r2dbc/-entity-class/find-single-by-and-update.html)
 
 </tldr>
 
@@ -419,9 +419,9 @@ To deliberately discard the existing changes and attach the specified entity, us
 
 <tldr>
 
-**JDBC**: [`.delete()`](https://jetbrains.github.io/Exposed/api/exposed-dao/org.jetbrains.exposed.v1.dao/-entity/delete.html)
+**JDBC**: [`.delete()`](https://jetbrains.github.io/exposed-api-docs/exposed-dao/org.jetbrains.exposed.v1.dao/-entity/delete.html)
 
-**R2DBC**: [`.delete()`](https://jetbrains.github.io/Exposed/api/exposed-dao-r2dbc/org.jetbrains.exposed.v1.dao.r2dbc/-entity/delete.html)
+**R2DBC**: [`.delete()`](https://jetbrains.github.io/exposed-api-docs/exposed-dao-r2dbc/org.jetbrains.exposed.v1.dao.r2dbc/-entity/delete.html)
 
 </tldr>
 
@@ -435,11 +435,11 @@ To delete a record and remove the corresponding entity from the transaction's ca
 
 Suppose that you want to sort cities by the number of users in each city. To achieve this, you can write a subquery which
 counts the users in each city and then order the result by that count. To do so, however, you need to convert the
-[`Query`](https://jetbrains.github.io/Exposed/api/exposed-jdbc/org.jetbrains.exposed.v1.jdbc/-query/index.html) to an
-[`Expression`](https://jetbrains.github.io/Exposed/api/exposed-core/org.jetbrains.exposed.v1.core/-expression/index.html).
+[`Query`](https://jetbrains.github.io/exposed-api-docs/exposed-jdbc/org.jetbrains.exposed.v1.jdbc/-query/index.html) to an
+[`Expression`](https://jetbrains.github.io/exposed-api-docs/exposed-core/org.jetbrains.exposed.v1.core/-expression/index.html).
 
 This can be done using the
-[`wrapAsExpression()`](https://jetbrains.github.io/Exposed/api/exposed-core/org.jetbrains.exposed.v1.core/wrap-as-expression.html)
+[`wrapAsExpression()`](https://jetbrains.github.io/exposed-api-docs/exposed-core/org.jetbrains.exposed.v1.core/wrap-as-expression.html)
 function:
 
 ```kotlin
@@ -450,9 +450,9 @@ function:
 
 <tldr>
 
-**JDBC**: [`searchQuery()`](https://jetbrains.github.io/Exposed/api/exposed-dao/org.jetbrains.exposed.v1.dao/-entity-class/search-query.html)
+**JDBC**: [`searchQuery()`](https://jetbrains.github.io/exposed-api-docs/exposed-dao/org.jetbrains.exposed.v1.dao/-entity-class/search-query.html)
 
-**R2DBC**: [`searchQuery()`](https://jetbrains.github.io/Exposed/api/exposed-dao-r2dbc/org.jetbrains.exposed.v1.dao.r2dbc/-entity-class/search-query.html)
+**R2DBC**: [`searchQuery()`](https://jetbrains.github.io/exposed-api-docs/exposed-dao-r2dbc/org.jetbrains.exposed.v1.dao.r2dbc/-entity-class/search-query.html)
 
 </tldr>
 
@@ -551,11 +551,11 @@ You can then define an abstract `BaseEntity` to automatically associate fields t
 </tabs>
 
 When a new entity is instantiated, the `created` column is filled with the database default defined by
-[`CurrentDateTime`](https://jetbrains.github.io/Exposed/api/exposed-kotlin-datetime/org.jetbrains.exposed.v1.datetime/-current-date-time/index.html),
+[`CurrentDateTime`](https://jetbrains.github.io/exposed-api-docs/exposed-kotlin-datetime/org.jetbrains.exposed.v1.datetime/-current-date-time/index.html),
 while the `modified` column is filled with a `null` value.
 
 To automatically populate the `modified` field when an existing entity is updated, you can subscribe the entity to an
-entity lifecycle interceptor, [`EntityHook`](https://jetbrains.github.io/Exposed/api/exposed-dao/org.jetbrains.exposed.v1.dao/-entity-hook/index.html):
+entity lifecycle interceptor, [`EntityHook`](https://jetbrains.github.io/exposed-api-docs/exposed-dao/org.jetbrains.exposed.v1.dao/-entity-hook/index.html):
 
 <tabs group="connectivity">
 <tab id="jdbc-base-entity-class" title="JDBC" group-key="jdbc">
@@ -596,7 +596,7 @@ With R2DBC, pending changes are tracked internally in the entity cache and are n
 API. Therefore, an additional check on the `modified` field using `Entity.writeValues` cannot be implemented.
 
 Additionally, every change (creation, update, or deletion) is logged using the
-[`exposedLogger`](https://jetbrains.github.io/Exposed/api/exposed-core/org.jetbrains.exposed.v1.core/exposed-logger.html).
+[`exposedLogger`](https://jetbrains.github.io/exposed-api-docs/exposed-core/org.jetbrains.exposed.v1.core/exposed-logger.html).
 
 > For more details about using statement interceptors, see
 > [DSL Statement Interceptors](Statement-Interceptors.md).

@@ -163,7 +163,7 @@
         <deflist type="medium">
             <def>
                 <title>
-                    <a href="https://jetbrains.github.io/Exposed/api/%date_time_api_module%/%date_time_api_package%/year.html">
+                    <a href="https://jetbrains.github.io/exposed-api-docs/%date_time_api_module%/%date_time_api_package%/year.html">
                         <code>.year()</code>
                     </a>
                 </title>
@@ -171,7 +171,7 @@
             </def>
             <def>
                 <title>
-                    <a href="https://jetbrains.github.io/Exposed/api/%date_time_api_module%/%date_time_api_package%/month.html">
+                    <a href="https://jetbrains.github.io/exposed-api-docs/%date_time_api_module%/%date_time_api_package%/month.html">
                         <code>.month()</code>
                     </a>
                 </title>
@@ -179,7 +179,7 @@
             </def>
             <def>
                 <title>
-                    <a href="https://jetbrains.github.io/Exposed/api/%date_time_api_module%/%date_time_api_package%/day.html">
+                    <a href="https://jetbrains.github.io/exposed-api-docs/%date_time_api_module%/%date_time_api_package%/day.html">
                         <code>.day()</code>
                     </a>
                 </title>
@@ -187,7 +187,7 @@
             </def>
             <def>
                 <title>
-                    <a href="https://jetbrains.github.io/Exposed/api/%date_time_api_module%/%date_time_api_package%/hour.html">
+                    <a href="https://jetbrains.github.io/exposed-api-docs/%date_time_api_module%/%date_time_api_package%/hour.html">
                         <code>.hour()</code>
                     </a>
                 </title>
@@ -195,7 +195,7 @@
             </def>
             <def>
                 <title>
-                    <a href="https://jetbrains.github.io/Exposed/api/%date_time_api_module%/%date_time_api_package%/minute.html">
+                    <a href="https://jetbrains.github.io/exposed-api-docs/%date_time_api_module%/%date_time_api_package%/minute.html">
                         <code>.minute()</code>
                     </a>
                 </title>
@@ -203,7 +203,7 @@
             </def>
             <def>
                 <title>
-                    <a href="https://jetbrains.github.io/Exposed/api/%date_time_api_module%/%date_time_api_package%/second.html">
+                    <a href="https://jetbrains.github.io/exposed-api-docs/%date_time_api_module%/%date_time_api_package%/second.html">
                         <code>.second()</code>
                     </a>
                 </title>

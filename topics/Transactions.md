@@ -7,7 +7,7 @@ CRUD operations in Exposed must be called from within a _transaction._ Transacti
 ## Create a transaction
 
 To create and execute a transaction with default parameters, simply pass a function block to the
-[`transaction()`](https://jetbrains.github.io/Exposed/api/exposed-jdbc/org.jetbrains.exposed.v1.jdbc.transactions/transaction.html)
+[`transaction()`](https://jetbrains.github.io/exposed-api-docs/exposed-jdbc/org.jetbrains.exposed.v1.jdbc.transactions/transaction.html)
 function:
 
 ```kotlin
@@ -26,7 +26,7 @@ If you need to execute a transaction asynchronously or within a coroutine, use a
 
 ## Suspend-based transaction
 
-Use [`suspendTransaction()`](https://jetbrains.github.io/Exposed/api/exposed-r2dbc/org.jetbrains.exposed.v1.r2dbc.transactions/suspend-transaction.html)
+Use [`suspendTransaction()`](https://jetbrains.github.io/exposed-api-docs/exposed-r2dbc/org.jetbrains.exposed.v1.r2dbc.transactions/suspend-transaction.html)
 from `exposed-r2dbc` to perform non-blocking operations in coroutine-based applications:
 
 ```kotlin
@@ -37,7 +37,7 @@ suspendTransaction {
 }
 ```
 
-For compatibility with JDBC drivers, a [`suspendTransaction()`](https://jetbrains.github.io/Exposed/api/exposed-jdbc/org.jetbrains.exposed.v1.jdbc.transactions/suspend-transaction.html)
+For compatibility with JDBC drivers, a [`suspendTransaction()`](https://jetbrains.github.io/exposed-api-docs/exposed-jdbc/org.jetbrains.exposed.v1.jdbc.transactions/suspend-transaction.html)
 is also available to call suspend functions alongside blocking database operations.
 
 The behavior of both these functions match that of `transaction()`, but with their `statement` parameter accepting suspend functions.
@@ -218,8 +218,8 @@ To roll back to a specific point without affecting the entire transaction, you c
 transaction's `connection` property.
 
 The `connection` property provides access to an
-[`ExposedConnection`](https://jetbrains.github.io/Exposed/api/exposed-jdbc/org.jetbrains.exposed.v1.jdbc.statements.api/-exposed-connection/index.html)
-or an [`R2dbcExposedConnection`](https://jetbrains.github.io/Exposed/api/exposed-r2dbc/org.jetbrains.exposed.v1.r2dbc.statements.api/-r2dbc-exposed-connection/index.html),
+[`ExposedConnection`](https://jetbrains.github.io/exposed-api-docs/exposed-jdbc/org.jetbrains.exposed.v1.jdbc.statements.api/-exposed-connection/index.html)
+or an [`R2dbcExposedConnection`](https://jetbrains.github.io/exposed-api-docs/exposed-r2dbc/org.jetbrains.exposed.v1.r2dbc.statements.api/-r2dbc-exposed-connection/index.html),
 which acts as a wrapper around the underlying JDBC or R2DBC connection respectively.
 
 To manually create a savepoint within a transaction, use the `.setSavepoint()` method:
@@ -348,7 +348,7 @@ If it is set to a value greater than 1, `minRetryDelay` and `maxRetryDelay` can 
 transaction block to indicate the minimum and maximum number of milliseconds to wait before retrying.
 
 If not set, any default value provided in
-[`DatabaseConfig`](https://jetbrains.github.io/Exposed/api/exposed-core/org.jetbrains.exposed.v1.core/-database-config/index.html)
+[`DatabaseConfig`](https://jetbrains.github.io/exposed-api-docs/exposed-core/org.jetbrains.exposed.v1.core/-database-config/index.html)
 will be used instead:
 
 ```kotlin
@@ -372,7 +372,7 @@ Use `queryTimeout` to set the number of seconds to wait
 for each statement in the block to execute before timing out.
 
 If not set, any default value provided in
-[`DatabaseConfig`](https://jetbrains.github.io/Exposed/api/exposed-core/org.jetbrains.exposed.v1.core/-database-config/index.html)
+[`DatabaseConfig`](https://jetbrains.github.io/exposed-api-docs/exposed-core/org.jetbrains.exposed.v1.core/-database-config/index.html)
 will be used instead:
 
 ```kotlin

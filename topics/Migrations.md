@@ -80,10 +80,10 @@ When you need to bring your database schema in line with your current Exposed ta
 
 <tldr>
     <p>API references:
-        <a href="https://jetbrains.github.io/Exposed/api/exposed-jdbc/org.jetbrains.exposed.v1.jdbc/-schema-utils/add-missing-columns-statements.html">
+        <a href="https://jetbrains.github.io/exposed-api-docs/exposed-jdbc/org.jetbrains.exposed.v1.jdbc/-schema-utils/add-missing-columns-statements.html">
             <code>addMissingColumnsStatements</code> (JDBC)
         </a>,
-        <a href="https://jetbrains.github.io/Exposed/api/exposed-r2dbc/org.jetbrains.exposed.v1.r2dbc/-schema-utils/add-missing-columns-statements.html">
+        <a href="https://jetbrains.github.io/exposed-api-docs/exposed-r2dbc/org.jetbrains.exposed.v1.r2dbc/-schema-utils/add-missing-columns-statements.html">
             <code>addMissingColumnsStatements</code> (R2DBC)
         </a>
     </p>
@@ -105,10 +105,10 @@ simultaneously adds any associated constraints such as primary keys, indexes, an
 
 <tldr>
     <p>API references:
-        <a href="https://jetbrains.github.io/Exposed/api/exposed-migration-jdbc/org.jetbrains.exposed.v1.migration.jdbc/-migration-utils/statements-required-for-database-migration.html">
+        <a href="https://jetbrains.github.io/exposed-api-docs/exposed-migration-jdbc/org.jetbrains.exposed.v1.migration.jdbc/-migration-utils/statements-required-for-database-migration.html">
             <code>statementsRequiredForDatabaseMigration</code> (JDBC)
         </a>,
-        <a href="https://jetbrains.github.io/Exposed/api/exposed-migration-r2dbc/org.jetbrains.exposed.v1.migration.r2dbc/-migration-utils/statements-required-for-database-migration.html">
+        <a href="https://jetbrains.github.io/exposed-api-docs/exposed-migration-r2dbc/org.jetbrains.exposed.v1.migration.r2dbc/-migration-utils/statements-required-for-database-migration.html">
             <code>statementsRequiredForDatabaseMigration</code> (R2DBC)
         </a>
     </p>
@@ -130,10 +130,10 @@ or `DELETE`, so review them carefully before choosing to execute them.
 
 <tldr>
     <p>API references:
-        <a href="https://jetbrains.github.io/Exposed/api/exposed-migration-jdbc/org.jetbrains.exposed.v1.migration.jdbc/-migration-utils/generate-migration-script.html">
+        <a href="https://jetbrains.github.io/exposed-api-docs/exposed-migration-jdbc/org.jetbrains.exposed.v1.migration.jdbc/-migration-utils/generate-migration-script.html">
             <code>generateMigrationScript</code> (JDBC)
         </a>,
-        <a href="https://jetbrains.github.io/Exposed/api/exposed-migration-r2dbc/org.jetbrains.exposed.v1.migration.r2dbc/-migration-utils/generate-migration-script.html">
+        <a href="https://jetbrains.github.io/exposed-api-docs/exposed-migration-r2dbc/org.jetbrains.exposed.v1.migration.r2dbc/-migration-utils/generate-migration-script.html">
             <code>generateMigrationScript</code> (R2DBC)
         </a>
     </p>
@@ -153,10 +153,10 @@ its content will be overwritten.
 
 <tldr>
     <p>API references:
-        <a href="https://jetbrains.github.io/Exposed/api/exposed-jdbc/org.jetbrains.exposed.v1.jdbc.vendors/-database-dialect-metadata/reset-caches.html">
+        <a href="https://jetbrains.github.io/exposed-api-docs/exposed-jdbc/org.jetbrains.exposed.v1.jdbc.vendors/-database-dialect-metadata/reset-caches.html">
             <code>resetCaches</code> (JDBC)
         </a>,
-        <a href="https://jetbrains.github.io/Exposed/api/exposed-r2dbc/org.jetbrains.exposed.v1.r2dbc.vendors/-database-dialect-metadata/reset-caches.html">
+        <a href="https://jetbrains.github.io/exposed-api-docs/exposed-r2dbc/org.jetbrains.exposed.v1.r2dbc.vendors/-database-dialect-metadata/reset-caches.html">
             <code>resetCaches</code> (R2DBC)
         </a>
     </p>
@@ -200,10 +200,10 @@ used internally by Exposed to generate migration statements, but you can also us
 
 <tldr>
     <p>API references:
-        <a href="https://jetbrains.github.io/Exposed/api/exposed-jdbc/org.jetbrains.exposed.v1.jdbc/exists.html">
+        <a href="https://jetbrains.github.io/exposed-api-docs/exposed-jdbc/org.jetbrains.exposed.v1.jdbc/exists.html">
             <code>exists</code> (JDBC)
         </a>
-        <a href="https://jetbrains.github.io/Exposed/api/exposed-r2dbc/org.jetbrains.exposed.v1.r2dbc/exists.html">
+        <a href="https://jetbrains.github.io/exposed-api-docs/exposed-r2dbc/org.jetbrains.exposed.v1.r2dbc/exists.html">
             <code>exists</code> (R2DBC)
         </a>
     </p>
@@ -216,46 +216,46 @@ To determine if a specific database object is already present, use the `.exists(
 
 To evaluate whether a table has excessive indices or foreign keys, which might indicate schema drift or duplication, use one of the following `SchemaUtils` methods:
 
-- `SchemaUtils.checkExcessiveIndices()` ([JDBC](https://jetbrains.github.io/Exposed/api/exposed-jdbc/org.jetbrains.exposed.v1.jdbc/-schema-utils/check-excessive-indices.html),
-  [R2DBC](https://jetbrains.github.io/Exposed/api/exposed-r2dbc/org.jetbrains.exposed.v1.r2dbc/-schema-utils/check-excessive-indices.html))
+- `SchemaUtils.checkExcessiveIndices()` ([JDBC](https://jetbrains.github.io/exposed-api-docs/exposed-jdbc/org.jetbrains.exposed.v1.jdbc/-schema-utils/check-excessive-indices.html),
+  [R2DBC](https://jetbrains.github.io/exposed-api-docs/exposed-r2dbc/org.jetbrains.exposed.v1.r2dbc/-schema-utils/check-excessive-indices.html))
 - `SchemaUtils.checkExcessiveForeignKeyConstraints()` (
-  [JDBC](https://jetbrains.github.io/Exposed/api/exposed-jdbc/org.jetbrains.exposed.v1.jdbc/-schema-utils/check-excessive-foreign-key-constraints.html),
-  [R2DBC](https://jetbrains.github.io/Exposed/api/exposed-r2dbc/org.jetbrains.exposed.v1.r2dbc/-schema-utils/check-excessive-foreign-key-constraints.html))
+  [JDBC](https://jetbrains.github.io/exposed-api-docs/exposed-jdbc/org.jetbrains.exposed.v1.jdbc/-schema-utils/check-excessive-foreign-key-constraints.html),
+  [R2DBC](https://jetbrains.github.io/exposed-api-docs/exposed-r2dbc/org.jetbrains.exposed.v1.r2dbc/-schema-utils/check-excessive-foreign-key-constraints.html))
 
 ### Database metadata inspection
 
 To retrieve metadata from the current dialect to compare with your defined Exposed schema, use one of the following `currentDialectMetadata` methods:
 
-- `currentDialectMetadata.tableColumns()` ([JDBC](https://jetbrains.github.io/Exposed/api/exposed-jdbc/org.jetbrains.exposed.v1.jdbc.vendors/-database-dialect-metadata/table-columns.html),
-  [R2DBC](https://jetbrains.github.io/Exposed/api/exposed-r2dbc/org.jetbrains.exposed.v1.r2dbc.vendors/-database-dialect-metadata/table-columns.html))
-- `currentDialectMetadata.existingIndices()` ([JDBC](https://jetbrains.github.io/Exposed/api/exposed-jdbc/org.jetbrains.exposed.v1.jdbc.vendors/-database-dialect-metadata/existing-indices.html),
-  [R2DBC](https://jetbrains.github.io/Exposed/api/exposed-r2dbc/org.jetbrains.exposed.v1.r2dbc.vendors/-database-dialect-metadata/existing-indices.html))
-- `currentDialectMetadata.existingPrimaryKeys()` ([JDBC](https://jetbrains.github.io/Exposed/api/exposed-jdbc/org.jetbrains.exposed.v1.jdbc.vendors/-database-dialect-metadata/existing-primary-keys.html),
-  [R2DBC](https://jetbrains.github.io/Exposed/api/exposed-r2dbc/org.jetbrains.exposed.v1.r2dbc.vendors/-database-dialect-metadata/existing-primary-keys.html))
+- `currentDialectMetadata.tableColumns()` ([JDBC](https://jetbrains.github.io/exposed-api-docs/exposed-jdbc/org.jetbrains.exposed.v1.jdbc.vendors/-database-dialect-metadata/table-columns.html),
+  [R2DBC](https://jetbrains.github.io/exposed-api-docs/exposed-r2dbc/org.jetbrains.exposed.v1.r2dbc.vendors/-database-dialect-metadata/table-columns.html))
+- `currentDialectMetadata.existingIndices()` ([JDBC](https://jetbrains.github.io/exposed-api-docs/exposed-jdbc/org.jetbrains.exposed.v1.jdbc.vendors/-database-dialect-metadata/existing-indices.html),
+  [R2DBC](https://jetbrains.github.io/exposed-api-docs/exposed-r2dbc/org.jetbrains.exposed.v1.r2dbc.vendors/-database-dialect-metadata/existing-indices.html))
+- `currentDialectMetadata.existingPrimaryKeys()` ([JDBC](https://jetbrains.github.io/exposed-api-docs/exposed-jdbc/org.jetbrains.exposed.v1.jdbc.vendors/-database-dialect-metadata/existing-primary-keys.html),
+  [R2DBC](https://jetbrains.github.io/exposed-api-docs/exposed-r2dbc/org.jetbrains.exposed.v1.r2dbc.vendors/-database-dialect-metadata/existing-primary-keys.html))
 
 ## Legacy columns cleanup
 
 <tldr>
     <p>API references:
         <code>dropUnmappedColumnsStatements</code> (
-        <a href="https://jetbrains.github.io/Exposed/api/exposed-migration-jdbc/org.jetbrains.exposed.v1.migration.jdbc/-migration-utils/drop-unmapped-columns-statements.html">
+        <a href="https://jetbrains.github.io/exposed-api-docs/exposed-migration-jdbc/org.jetbrains.exposed.v1.migration.jdbc/-migration-utils/drop-unmapped-columns-statements.html">
              JDBC
         </a>,
-        <a href="https://jetbrains.github.io/Exposed/api/exposed-migration-r2dbc/org.jetbrains.exposed.v1.migration.r2dbc/-migration-utils/drop-unmapped-columns-statements.html">
+        <a href="https://jetbrains.github.io/exposed-api-docs/exposed-migration-r2dbc/org.jetbrains.exposed.v1.migration.r2dbc/-migration-utils/drop-unmapped-columns-statements.html">
             R2DBC
         </a>),
         <code>dropUnmappedIndices</code> (
-        <a href="https://jetbrains.github.io/Exposed/api/exposed-migration-jdbc/org.jetbrains.exposed.v1.migration.jdbc/-migration-utils/drop-unmapped-indices.html">
+        <a href="https://jetbrains.github.io/exposed-api-docs/exposed-migration-jdbc/org.jetbrains.exposed.v1.migration.jdbc/-migration-utils/drop-unmapped-indices.html">
              JDBC
         </a>,
-        <a href="https://jetbrains.github.io/Exposed/api/exposed-migration-r2dbc/org.jetbrains.exposed.v1.migration.r2dbc/-migration-utils/drop-unmapped-indices.html">
+        <a href="https://jetbrains.github.io/exposed-api-docs/exposed-migration-r2dbc/org.jetbrains.exposed.v1.migration.r2dbc/-migration-utils/drop-unmapped-indices.html">
             R2DBC
         </a>),
         <code>dropUnmappedSequences</code>(
-        <a href="https://jetbrains.github.io/Exposed/api/exposed-migration-jdbc/org.jetbrains.exposed.v1.migration.jdbc/-migration-utils/drop-unmapped-sequences.html">
+        <a href="https://jetbrains.github.io/exposed-api-docs/exposed-migration-jdbc/org.jetbrains.exposed.v1.migration.jdbc/-migration-utils/drop-unmapped-sequences.html">
              JDBC
         </a>,
-        <a href="https://jetbrains.github.io/Exposed/api/exposed-migration-r2dbc/org.jetbrains.exposed.v1.migration.r2dbc/-migration-utils/drop-unmapped-sequences.html">
+        <a href="https://jetbrains.github.io/exposed-api-docs/exposed-migration-r2dbc/org.jetbrains.exposed.v1.migration.r2dbc/-migration-utils/drop-unmapped-sequences.html">
             R2DBC
         </a>)
     </p>
@@ -321,15 +321,15 @@ Sequences manually created with `CREATE SEQUENCE` and not linked to a table are 
 Any detected changes to table and column constraints generally result in the generation of `DROP` and `CREATE` / `ALTER` statement pairs.
 The type of change that generates these migration statements depends on the type of constraint:
 
-- [`ForeignKeyConstraint`](https://jetbrains.github.io/Exposed/api/exposed-core/org.jetbrains.exposed.v1.core/-foreign-key-constraint/index.html) detects mismatches in name, update rule, or delete rule.
-- [`Index`](https://jetbrains.github.io/Exposed/api/exposed-core/org.jetbrains.exposed.v1.core/-index/index.html) detects mismatches in uniqueness or columns involved. Differences in index type, index function, or filter conditions will not be detected.
+- [`ForeignKeyConstraint`](https://jetbrains.github.io/exposed-api-docs/exposed-core/org.jetbrains.exposed.v1.core/-foreign-key-constraint/index.html) detects mismatches in name, update rule, or delete rule.
+- [`Index`](https://jetbrains.github.io/exposed-api-docs/exposed-core/org.jetbrains.exposed.v1.core/-index/index.html) detects mismatches in uniqueness or columns involved. Differences in index type, index function, or filter conditions will not be detected.
   By default, a mismatch in index name alone is also detected, but it is only logged (if logs are enabled during migration script generation).
-- [`CheckConstraint`](https://jetbrains.github.io/Exposed/api/exposed-core/org.jetbrains.exposed.v1.core/-check-constraint/index.html) detects mismatches in name only. Differences in the boolean expression or condition used by this constraint will not be detected.
+- [`CheckConstraint`](https://jetbrains.github.io/exposed-api-docs/exposed-core/org.jetbrains.exposed.v1.core/-check-constraint/index.html) detects mismatches in name only. Differences in the boolean expression or condition used by this constraint will not be detected.
 
 ### Column change detection
 
 A table's column can have multiple defining properties that need to be evaluated by Exposed's migration tools.
-Column changes are determined by [`ColumnDiff`](https://jetbrains.github.io/Exposed/api/exposed-core/org.jetbrains.exposed.v1.core/-column-diff/index.html).
+Column changes are determined by [`ColumnDiff`](https://jetbrains.github.io/exposed-api-docs/exposed-core/org.jetbrains.exposed.v1.core/-column-diff/index.html).
 
 Column properties, such as nullability, autoincrement status, and comments,
 are compared directly and result in appropriate migration statements.
@@ -356,7 +356,7 @@ difference in case sensitivity is found.
 Only primitive default values are reliably detected. The detection of changes to default expressions or functions may
 not be guaranteed.
 
-Additionally, any column marked with [`.databaseGenerated()`](https://jetbrains.github.io/Exposed/api/exposed-core/org.jetbrains.exposed.v1.core/-table/database-generated.html)
+Additionally, any column marked with [`.databaseGenerated()`](https://jetbrains.github.io/exposed-api-docs/exposed-core/org.jetbrains.exposed.v1.core/-table/database-generated.html)
 will have its default values excluded from the check to ensure that potential database-side defaults are not incorrectly removed.
 
 #### Type {id="type"}
@@ -369,14 +369,14 @@ Detection applies only to column types that support these values, such as `DECIM
 
 #### Custom column definitions
 
-It is also possible to configure a column's definition on table creation by marking it with [`.withDefinition()`](https://jetbrains.github.io/Exposed/api/exposed-core/org.jetbrains.exposed.v1.core/-table/with-definition.html),
+It is also possible to configure a column's definition on table creation by marking it with [`.withDefinition()`](https://jetbrains.github.io/exposed-api-docs/exposed-core/org.jetbrains.exposed.v1.core/-table/with-definition.html),
 which accepts any combination of strings and expressions to append to the SQL column syntax.
 
 However, these custom definitions are not used when comparing the Exposed table object with database metadata. For a 
 more reliable migration workflow, prefer more definitive column methods whenever possible.
 
 For example, if your database supports column comments on table creation, marking a table column using `.withDefinition("COMMENT '...'")` and then changing the
-comment string value in the future will not trigger a migration statement. If you use the [`.comment("...")`](https://jetbrains.github.io/Exposed/api/exposed-core/org.jetbrains.exposed.v1.core/-table/comment.html)
+comment string value in the future will not trigger a migration statement. If you use the [`.comment("...")`](https://jetbrains.github.io/exposed-api-docs/exposed-core/org.jetbrains.exposed.v1.core/-table/comment.html)
 method instead, the string value will be properly compared with the comment retrieved from the database.
 
 ## Feature requests

@@ -50,7 +50,7 @@ R2DBC DAO introduces several API differences required by its suspending nature:
 
 ## Non-null column transformations
 
-You can now use the new [`.nonNullTransform()`](https://jetbrains.github.io/Exposed/api/exposed-core/org.jetbrains.exposed.v1.core/-table/non-null-transform.html)
+You can now use the new [`.nonNullTransform()`](https://jetbrains.github.io/exposed-api-docs/exposed-core/org.jetbrains.exposed.v1.core/-table/non-null-transform.html)
 function to represent a nullable database column as a non-nullable Exposed column.
 
 Use this function when a database column allows `null`, but your application has a meaningful non-null representation

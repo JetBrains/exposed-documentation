@@ -14,9 +14,9 @@
 
         <chapter title="Insert a single row" id="insert">
             <tldr>
-                <p>API References: <a href="https://jetbrains.github.io/Exposed/api/exposed-jdbc/org.jetbrains.exposed.v1.jdbc/insert.html">
+                <p>API References: <a href="https://jetbrains.github.io/exposed-api-docs/exposed-jdbc/org.jetbrains.exposed.v1.jdbc/insert.html">
                     <code>insert</code> (JDBC)
-                </a>, <a href="https://jetbrains.github.io/Exposed/api/exposed-r2dbc/org.jetbrains.exposed.v1.r2dbc/insert.html">
+                </a>, <a href="https://jetbrains.github.io/exposed-api-docs/exposed-r2dbc/org.jetbrains.exposed.v1.r2dbc/insert.html">
                     <code>insert</code> (R2DBC)
                 </a>  </p>
             </tldr>
@@ -34,9 +34,9 @@
             <chapter title="Insert and get ID" id="insertAndGetId">
                 <tldr>
                     <p> Supported table types: <code>IdTable()</code> </p>
-                        <p>API References: <a href="https://jetbrains.github.io/Exposed/api/exposed-jdbc/org.jetbrains.exposed.v1.jdbc/insert-and-get-id.html">
+                        <p>API References: <a href="https://jetbrains.github.io/exposed-api-docs/exposed-jdbc/org.jetbrains.exposed.v1.jdbc/insert-and-get-id.html">
                             <code>insertAndGetId</code> (JDBC)
-                        </a>, <a href="https://jetbrains.github.io/Exposed/api/exposed-r2dbc/org.jetbrains.exposed.v1.r2dbc/insert-and-get-id.html">
+                        </a>, <a href="https://jetbrains.github.io/exposed-api-docs/exposed-r2dbc/org.jetbrains.exposed.v1.r2dbc/insert-and-get-id.html">
                             <code>insertAndGetId</code> (R2DBC)
                         </a>  </p>
                 </tldr>
@@ -74,9 +74,9 @@
             <tldr>
                 <p>Supported on: MySQL, MariaDB, PostgreSQL, and SQLite</p>
                 <p>
-                    API References: <a href="https://jetbrains.github.io/Exposed/api/exposed-jdbc/org.jetbrains.exposed.v1.jdbc/insert-ignore.html">
+                    API References: <a href="https://jetbrains.github.io/exposed-api-docs/exposed-jdbc/org.jetbrains.exposed.v1.jdbc/insert-ignore.html">
                     <code>insertIgnore</code> (JDBC)
-                    </a>, <a href="https://jetbrains.github.io/Exposed/api/exposed-r2dbc/org.jetbrains.exposed.v1.r2dbc/insert-ignore.html">
+                    </a>, <a href="https://jetbrains.github.io/exposed-api-docs/exposed-r2dbc/org.jetbrains.exposed.v1.r2dbc/insert-ignore.html">
                         <code>insertIgnore</code> (R2DBC)
                     </a>
                 </p>
@@ -97,9 +97,9 @@
                     <p>Supported on: MySQL, MariaDB, PostgreSQL, and SQLite</p>
                     <p>Table types: <code>IdTable()</code></p>
                     <p>
-                        API References: <a href="https://jetbrains.github.io/Exposed/api/exposed-jdbc/org.jetbrains.exposed.v1.jdbc/insert-ignore-and-get-id.html">
+                        API References: <a href="https://jetbrains.github.io/exposed-api-docs/exposed-jdbc/org.jetbrains.exposed.v1.jdbc/insert-ignore-and-get-id.html">
                         <code>insertIgnoreAndGetId</code> (JDBC)
-                    </a>, <a href="https://jetbrains.github.io/Exposed/api/exposed-r2dbc/org.jetbrains.exposed.v1.r2dbc/insert-ignore-and-get-id.html">
+                    </a>, <a href="https://jetbrains.github.io/exposed-api-docs/exposed-r2dbc/org.jetbrains.exposed.v1.r2dbc/insert-ignore-and-get-id.html">
                         <code>insertIgnoreAndGetId</code> (R2DBC)
                     </a>
                     </p>
@@ -120,9 +120,9 @@
         <chapter title="Batch insert" id="batch-insert">
             <tldr>
                 <p>
-                    API References: <a href="https://jetbrains.github.io/Exposed/api/exposed-jdbc/org.jetbrains.exposed.v1.jdbc/batch-insert.html">
+                    API References: <a href="https://jetbrains.github.io/exposed-api-docs/exposed-jdbc/org.jetbrains.exposed.v1.jdbc/batch-insert.html">
                     <code>batchInsert</code> (JDBC)
-                </a>, <a href="https://jetbrains.github.io/Exposed/api/exposed-r2dbc/org.jetbrains.exposed.v1.r2dbc/batch-insert.html">
+                </a>, <a href="https://jetbrains.github.io/exposed-api-docs/exposed-r2dbc/org.jetbrains.exposed.v1.r2dbc/batch-insert.html">
                     <code>batchInsert</code> (R2DBC)
                 </a>
                 </p>
@@ -213,9 +213,9 @@
         <chapter title="Retrieve a record" id="select">
             <tldr>
                 <p>
-                    API References: <a href="https://jetbrains.github.io/Exposed/api/exposed-jdbc/org.jetbrains.exposed.v1.jdbc/select.html">
+                    API References: <a href="https://jetbrains.github.io/exposed-api-docs/exposed-jdbc/org.jetbrains.exposed.v1.jdbc/select.html">
                     <code>select</code> (JDBC)
-                </a>, <a href="https://jetbrains.github.io/Exposed/api/exposed-r2dbc/org.jetbrains.exposed.v1.r2dbc/select.html">
+                </a>, <a href="https://jetbrains.github.io/exposed-api-docs/exposed-r2dbc/org.jetbrains.exposed.v1.r2dbc/select.html">
                     <code>select</code> (R2DBC)
                 </a>
                 </p>
@@ -225,7 +225,7 @@
                         src="exposed-dsl/src/main/kotlin/org/example/examples/ReadExamples.kt"
                         include-symbol="filmAndDirector"/>
             <p>If you want to select only distinct value then use
-                <a href="https://jetbrains.github.io/Exposed/api/exposed-core/org.jetbrains.exposed.v1.core/-abstract-query/with-distinct.html">
+                <a href="https://jetbrains.github.io/exposed-api-docs/exposed-core/org.jetbrains.exposed.v1.core/-abstract-query/with-distinct.html">
                     <code>.withDistinct()</code>
                 </a>
                 function:</p>
@@ -234,7 +234,7 @@
                         include-lines="32-36"/>
             <p>Some SQL dialects, such as PostgreSQL and H2, also support the <code>DISTINCT ON</code> clause.
                 You can use this clause with the
-                <a href="https://jetbrains.github.io/Exposed/api/exposed-core/org.jetbrains.exposed.v1.core/-abstract-query/with-distinct-on.html">
+                <a href="https://jetbrains.github.io/exposed-api-docs/exposed-core/org.jetbrains.exposed.v1.core/-abstract-query/with-distinct-on.html">
                     <code>.withDistinctOn()</code>
                 </a>
                 function:</p>
@@ -245,9 +245,9 @@
         <chapter title="Retrieve all records" id="selectAll">
             <tldr>
                 <p>
-                    API References: <a href="https://jetbrains.github.io/Exposed/api/exposed-jdbc/org.jetbrains.exposed.v1.jdbc/select-all.html">
+                    API References: <a href="https://jetbrains.github.io/exposed-api-docs/exposed-jdbc/org.jetbrains.exposed.v1.jdbc/select-all.html">
                     <code>selectAll</code> (JDBC)
-                    </a>, <a href="https://jetbrains.github.io/Exposed/api/exposed-r2dbc/org.jetbrains.exposed.v1.r2dbc/select-all.html">
+                    </a>, <a href="https://jetbrains.github.io/exposed-api-docs/exposed-r2dbc/org.jetbrains.exposed.v1.r2dbc/select-all.html">
                         <code>selectAll</code> (R2DBC)
                     </a>
                 </p>
@@ -287,33 +287,33 @@
             <list>
                 <li>
                     <code>.insertReturning()</code> (
-                    <a href="https://jetbrains.github.io/Exposed/api/exposed-jdbc/org.jetbrains.exposed.v1.jdbc/insert-returning.html">
+                    <a href="https://jetbrains.github.io/exposed-api-docs/exposed-jdbc/org.jetbrains.exposed.v1.jdbc/insert-returning.html">
                         <code>JDBC</code>
-                    </a>, <a href="https://jetbrains.github.io/Exposed/api/exposed-r2dbc/org.jetbrains.exposed.v1.r2dbc/insert-returning.html">
+                    </a>, <a href="https://jetbrains.github.io/exposed-api-docs/exposed-r2dbc/org.jetbrains.exposed.v1.r2dbc/insert-returning.html">
                     <code>R2DBC</code>
                 </a>)
                 </li>
                 <li>
                     <code>.upsertReturning()</code> (
-                    <a href="https://jetbrains.github.io/Exposed/api/exposed-jdbc/org.jetbrains.exposed.v1.jdbc/upsert-returning.html">
+                    <a href="https://jetbrains.github.io/exposed-api-docs/exposed-jdbc/org.jetbrains.exposed.v1.jdbc/upsert-returning.html">
                         <code>JDBC</code>
-                    </a>, <a href="https://jetbrains.github.io/Exposed/api/exposed-r2dbc/org.jetbrains.exposed.v1.r2dbc/upsert-returning.html">
+                    </a>, <a href="https://jetbrains.github.io/exposed-api-docs/exposed-r2dbc/org.jetbrains.exposed.v1.r2dbc/upsert-returning.html">
                     <code>R2DBC</code>
                 </a>)
                 </li>
                 <li>
                     <code>.updateReturning()</code> (
-                    <a href="https://jetbrains.github.io/Exposed/api/exposed-jdbc/org.jetbrains.exposed.v1.jdbc/update-returning.html">
+                    <a href="https://jetbrains.github.io/exposed-api-docs/exposed-jdbc/org.jetbrains.exposed.v1.jdbc/update-returning.html">
                         <code>JDBC</code>
-                    </a>, <a href="https://jetbrains.github.io/Exposed/api/exposed-r2dbc/org.jetbrains.exposed.v1.r2dbc/update-returning.html">
+                    </a>, <a href="https://jetbrains.github.io/exposed-api-docs/exposed-r2dbc/org.jetbrains.exposed.v1.r2dbc/update-returning.html">
                     <code>R2DBC</code>
                 </a>)
                 </li>
                 <li>
                     <code>.deleteReturning()</code> (
-                    <a href="https://jetbrains.github.io/Exposed/api/exposed-jdbc/org.jetbrains.exposed.v1.jdbc/delete-returning.html">
+                    <a href="https://jetbrains.github.io/exposed-api-docs/exposed-jdbc/org.jetbrains.exposed.v1.jdbc/delete-returning.html">
                         <code>JDBC</code>
-                    </a>, <a href="https://jetbrains.github.io/Exposed/api/exposed-r2dbc/org.jetbrains.exposed.v1.r2dbc/delete-returning.html">
+                    </a>, <a href="https://jetbrains.github.io/exposed-api-docs/exposed-r2dbc/org.jetbrains.exposed.v1.r2dbc/delete-returning.html">
                     <code>R2DBC</code>
                 </a>)
                 </li>
@@ -338,9 +338,9 @@
         <chapter title="Update a record" id="update-record">
             <tldr>
                 <p>
-                    API References: <a href="https://jetbrains.github.io/Exposed/api/exposed-jdbc/org.jetbrains.exposed.v1.jdbc/update.html">
+                    API References: <a href="https://jetbrains.github.io/exposed-api-docs/exposed-jdbc/org.jetbrains.exposed.v1.jdbc/update.html">
                     <code>update</code> (JDBC)
-                </a>, <a href="https://jetbrains.github.io/Exposed/api/exposed-r2dbc/org.jetbrains.exposed.v1.r2dbc/update.html">
+                </a>, <a href="https://jetbrains.github.io/exposed-api-docs/exposed-r2dbc/org.jetbrains.exposed.v1.r2dbc/update.html">
                     <code>update</code> (R2DBC)
                 </a>
                 </p>
@@ -364,9 +364,9 @@
         <chapter title="Insert or update" id="insert-or-update">
             <tldr>
                 <p>
-                    API References: <a href="https://jetbrains.github.io/Exposed/api/exposed-jdbc/org.jetbrains.exposed.v1.jdbc/upsert.html">
+                    API References: <a href="https://jetbrains.github.io/exposed-api-docs/exposed-jdbc/org.jetbrains.exposed.v1.jdbc/upsert.html">
                     <code>upsert</code> (JDBC)
-                    </a>, <a href="https://jetbrains.github.io/Exposed/api/exposed-r2dbc/org.jetbrains.exposed.v1.r2dbc/upsert.html">
+                    </a>, <a href="https://jetbrains.github.io/exposed-api-docs/exposed-r2dbc/org.jetbrains.exposed.v1.r2dbc/upsert.html">
                         <code>upsert</code> (R2DBC)
                     </a>
                 </p>
@@ -437,9 +437,9 @@
             <tldr>
                 <p>Supported on: SQLite, MySQL, and MariaDB </p>
                     <p>
-                        API References: <a href="https://jetbrains.github.io/Exposed/api/exposed-jdbc/org.jetbrains.exposed.v1.jdbc/replace.html">
+                        API References: <a href="https://jetbrains.github.io/exposed-api-docs/exposed-jdbc/org.jetbrains.exposed.v1.jdbc/replace.html">
                         <code>replace</code> (JDBC)
-                        </a>, <a href="https://jetbrains.github.io/Exposed/api/exposed-r2dbc/org.jetbrains.exposed.v1.r2dbc/replace.html">
+                        </a>, <a href="https://jetbrains.github.io/exposed-api-docs/exposed-r2dbc/org.jetbrains.exposed.v1.r2dbc/replace.html">
                             <code>replace</code> (R2DBC)
                         </a>
                     </p>
@@ -485,9 +485,9 @@
         <chapter title="Delete with a condition" id="deleteWhere">
             <tldr>
                 <p>
-                    API References: <a href="https://jetbrains.github.io/Exposed/api/exposed-jdbc/org.jetbrains.exposed.v1.jdbc/delete-where.html">
+                    API References: <a href="https://jetbrains.github.io/exposed-api-docs/exposed-jdbc/org.jetbrains.exposed.v1.jdbc/delete-where.html">
                     <code>deleteWhere</code> (JDBC)
-                    </a>, <a href="https://jetbrains.github.io/Exposed/api/exposed-r2dbc/org.jetbrains.exposed.v1.r2dbc/delete-where.html">
+                    </a>, <a href="https://jetbrains.github.io/exposed-api-docs/exposed-r2dbc/org.jetbrains.exposed.v1.r2dbc/delete-where.html">
                         <code>deleteWhere</code> (R2DBC)
                     </a>
                 </p>
@@ -505,9 +505,9 @@
             <tldr>
                 <p>Supported on: MySQL and MariaDB</p>
                 <p>
-                    API References: <a href="https://jetbrains.github.io/Exposed/api/exposed-jdbc/org.jetbrains.exposed.v1.jdbc/delete-ignore-where.html">
+                    API References: <a href="https://jetbrains.github.io/exposed-api-docs/exposed-jdbc/org.jetbrains.exposed.v1.jdbc/delete-ignore-where.html">
                     <code>deleteIgnoreWhere</code> (JDBC)
-                    </a>, <a href="https://jetbrains.github.io/Exposed/api/exposed-r2dbc/org.jetbrains.exposed.v1.r2dbc/delete-ignore-where.html">
+                    </a>, <a href="https://jetbrains.github.io/exposed-api-docs/exposed-r2dbc/org.jetbrains.exposed.v1.r2dbc/delete-ignore-where.html">
                         <code>deleteIgnoreWhere</code> (R2DBC)
                     </a>
                 </p>
@@ -524,9 +524,9 @@
         <chapter title="Delete all" id="deleteAll">
             <tldr>
                 <p>
-                    API References: <a href="https://jetbrains.github.io/Exposed/api/exposed-jdbc/org.jetbrains.exposed.v1.jdbc/delete-all.html">
+                    API References: <a href="https://jetbrains.github.io/exposed-api-docs/exposed-jdbc/org.jetbrains.exposed.v1.jdbc/delete-all.html">
                     <code>deleteAll</code> (JDBC)
-                    </a>, <a href="https://jetbrains.github.io/Exposed/api/exposed-r2dbc/org.jetbrains.exposed.v1.r2dbc/delete-all.html">
+                    </a>, <a href="https://jetbrains.github.io/exposed-api-docs/exposed-r2dbc/org.jetbrains.exposed.v1.r2dbc/delete-all.html">
                         <code>deleteAll</code> (R2DBC)
                     </a>
                 </p>
@@ -542,9 +542,9 @@
         <chapter title="Join delete" id="join-delete">
             <tldr>
                 <p>
-                    API References: <a href="https://jetbrains.github.io/Exposed/api/exposed-jdbc/org.jetbrains.exposed.v1.jdbc/delete.html">
+                    API References: <a href="https://jetbrains.github.io/exposed-api-docs/exposed-jdbc/org.jetbrains.exposed.v1.jdbc/delete.html">
                     <code>delete</code> (JDBC)
-                    </a>, <a href="https://jetbrains.github.io/Exposed/api/exposed-r2dbc/org.jetbrains.exposed.v1.r2dbc/delete.html">
+                    </a>, <a href="https://jetbrains.github.io/exposed-api-docs/exposed-r2dbc/org.jetbrains.exposed.v1.r2dbc/delete.html">
                         <code>delete</code> (R2DBC)
                     </a>
                 </p>

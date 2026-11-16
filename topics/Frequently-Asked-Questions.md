@@ -22,9 +22,9 @@ Exposed supports a variety of data types, including [basic data types](Numeric-B
 ### How can I create a custom column type?
 
 You can implement a custom column type using the
-[`IColumnType`](https://jetbrains.github.io/Exposed/api/exposed-core/org.jetbrains.exposed.v1.core/-i-column-type/index.html)
+[`IColumnType`](https://jetbrains.github.io/exposed-api-docs/exposed-core/org.jetbrains.exposed.v1.core/-i-column-type/index.html)
 interface and
-[`registerColumn()`](https://jetbrains.github.io/Exposed/api/exposed-core/org.jetbrains.exposed.v1.core/-table/register-column.html)
+[`registerColumn()`](https://jetbrains.github.io/exposed-api-docs/exposed-core/org.jetbrains.exposed.v1.core/-table/register-column.html)
 to register it to a table. For more information, refer to the [custom data types](Custom-data-types.topic) documentation.
 
 ### Is it possible to generate SQL without a database connection?
@@ -36,8 +36,8 @@ necessary even if the query is never executed.
 
 ### How do I get a plain SQL query which will be executed?
 
-You can use the [`Statement.prepareSQL()`](https://jetbrains.github.io/Exposed/api/exposed-core/org.jetbrains.exposed.v1.core.statements/-statement/prepare-s-q-l.html)
-function, and potentially the [`buildStatement()`](https://jetbrains.github.io/Exposed/api/exposed-core/org.jetbrains.exposed.v1.core.statements/build-statement.html)
+You can use the [`Statement.prepareSQL()`](https://jetbrains.github.io/exposed-api-docs/exposed-core/org.jetbrains.exposed.v1.core.statements/-statement/prepare-s-q-l.html)
+function, and potentially the [`buildStatement()`](https://jetbrains.github.io/exposed-api-docs/exposed-core/org.jetbrains.exposed.v1.core.statements/build-statement.html)
 function. For more details, see [](dsl-statement-builder.md).
 
 ### Is it possible to update a field relative to the current field value?
@@ -48,14 +48,14 @@ For more information, see [how to update a record](DSL-CRUD-operations.topic#upd
 ### How do I prepare query like `SELECT * FROM table WHERE (x,y) IN ((1, 2), (3, 4), (5, 6))`?
 
 Exposed provides the
-[`inList()`](https://jetbrains.github.io/Exposed/api/exposed-core/org.jetbrains.exposed.v1.core/-i-sql-expression-builder/in-list.html)
+[`inList()`](https://jetbrains.github.io/exposed-api-docs/exposed-core/org.jetbrains.exposed.v1.core/-i-sql-expression-builder/in-list.html)
 function that works with pairs of columns. For more details, see
 [](DSL-Querying-data.topic#collection-condition-pairs-or-triples).
 
 ### How can I convert a DSL query result to a DAO entity?
 
 To convert the result of a DSL query into an entity, you can use the DAO's
-[`wrapRow()`](https://jetbrains.github.io/Exposed/api/exposed-dao/org.jetbrains.exposed.v1.dao/-entity-class/wrap-row.html)
+[`wrapRow()`](https://jetbrains.github.io/exposed-api-docs/exposed-dao/org.jetbrains.exposed.v1.dao/-entity-class/wrap-row.html)
 function, which allows you to wrap a row into a DAO entity.
 
 ### How can I implement nested queries?
@@ -65,8 +65,8 @@ or queries. For more information, see the [alias](DSL-Querying-data.topic#alias)
 
 ### Is it possible to create tables with cyclic (circular) reference?
 
-Yes, it is. To define such tables, you can use the [`reference()`](https://jetbrains.github.io/Exposed/api/exposed-core/org.jetbrains.exposed.v1.core/-table/reference.html)
-or [`optReference()`](https://jetbrains.github.io/Exposed/api/exposed-core/org.jetbrains.exposed.v1.core/-table/opt-reference.html)
+Yes, it is. To define such tables, you can use the [`reference()`](https://jetbrains.github.io/exposed-api-docs/exposed-core/org.jetbrains.exposed.v1.core/-table/reference.html)
+or [`optReference()`](https://jetbrains.github.io/exposed-api-docs/exposed-core/org.jetbrains.exposed.v1.core/-table/opt-reference.html)
 functions to establish foreign key relationships between tables. For more information, see the [](dao-relationships.md) topic.
 
 ### How can I use a savepoint?
@@ -100,8 +100,8 @@ transaction {
 ### How can I add another type of database?
 
 To add another type of database that is not currently supported by Exposed, implement the
-[`DatabaseDialect`](https://jetbrains.github.io/Exposed/api/exposed-core/org.jetbrains.exposed.v1.core.vendors/-database-dialect/index.html)
+[`DatabaseDialect`](https://jetbrains.github.io/exposed-api-docs/exposed-core/org.jetbrains.exposed.v1.core.vendors/-database-dialect/index.html)
 interface and register it with
-[`Database.registerDialect()`](https://jetbrains.github.io/Exposed/api/exposed-core/org.jetbrains.exposed.v1.core/-database/-companion/register-dialect.html).
+[`Database.registerDialect()`](https://jetbrains.github.io/exposed-api-docs/exposed-core/org.jetbrains.exposed.v1.core/-database/-companion/register-dialect.html).
 
 If the implementation adds a lot of value, consider [contributing](Contributing.md) it to Exposed.

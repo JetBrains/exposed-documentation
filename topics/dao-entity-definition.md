@@ -12,7 +12,7 @@
 <include from="lib.topic" element-id="r2dbc-limited-support"/>
 </tldr>
 
-An [`Entity`](https://jetbrains.github.io/Exposed/api/exposed-dao/org.jetbrains.exposed.v1.dao/-entity/index.html) in
+An [`Entity`](https://jetbrains.github.io/exposed-api-docs/exposed-dao/org.jetbrains.exposed.v1.dao/-entity/index.html) in
 Exposed maps a database table record to a Kotlin object. This ensures type safety and allows you to work with database
 records just like regular Kotlin objects, taking full advantage of Kotlin's language features.
 
@@ -67,26 +67,26 @@ The following entity types are supported:
 
 | Entity type                                                                                                                        | Description                                                                                                                                                          |
 |------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [`IntEntity`](https://jetbrains.github.io/Exposed/api/exposed-dao/org.jetbrains.exposed.v1.dao/-int-entity/index.html)             | Base class for an entity instance identified by an ID comprised of a wrapped `Int` value.                                                                            |
-| [`LongEntity`](https://jetbrains.github.io/Exposed/api/exposed-dao/org.jetbrains.exposed.v1.dao/-long-entity/index.html)           | Base class for an entity instance identified by an ID comprised of a wrapped `Long` value.                                                                           |
-| [`UIntEntity`](https://jetbrains.github.io/Exposed/api/exposed-dao/org.jetbrains.exposed.v1.dao/-u-int-entity/index.html)          | Base class for an entity instance identified by an ID comprised of a wrapped `UInt` value.                                                                           |
-| [`ULongEntity`](https://jetbrains.github.io/Exposed/api/exposed-dao/org.jetbrains.exposed.v1.dao/-u-long-entity/index.html)        | Base class for an entity instance identified by an ID comprised of a wrapped `ULong` value.                                                                          |
-| [`UuidEntity`](https://jetbrains.github.io/Exposed/api/exposed-dao/org.jetbrains.exposed.v1.dao/-uuid-entity/index.html)           | Base class for an entity instance identified by an ID comprised of a wrapped `kotlin.uuid.Uuid` value.                                                               |
-| [`UUIDEntity`](https://jetbrains.github.io/Exposed/api/exposed-dao/org.jetbrains.exposed.v1.dao.java/-u-u-i-d-entity/index.html)   | Base class for an entity instance identified by an ID comprised of a wrapped `java.util.UUID` value. Available from the package `org.jetbrains.exposed.v1.dao.java`. |
-| [`CompositeEntity`](https://jetbrains.github.io/Exposed/api/exposed-dao/org.jetbrains.exposed.v1.dao/-composite-entity/index.html) | Base class for an entity instance identified by an ID comprised of multiple wrapped values.                                                                          |
+| [`IntEntity`](https://jetbrains.github.io/exposed-api-docs/exposed-dao/org.jetbrains.exposed.v1.dao/-int-entity/index.html)             | Base class for an entity instance identified by an ID comprised of a wrapped `Int` value.                                                                            |
+| [`LongEntity`](https://jetbrains.github.io/exposed-api-docs/exposed-dao/org.jetbrains.exposed.v1.dao/-long-entity/index.html)           | Base class for an entity instance identified by an ID comprised of a wrapped `Long` value.                                                                           |
+| [`UIntEntity`](https://jetbrains.github.io/exposed-api-docs/exposed-dao/org.jetbrains.exposed.v1.dao/-u-int-entity/index.html)          | Base class for an entity instance identified by an ID comprised of a wrapped `UInt` value.                                                                           |
+| [`ULongEntity`](https://jetbrains.github.io/exposed-api-docs/exposed-dao/org.jetbrains.exposed.v1.dao/-u-long-entity/index.html)        | Base class for an entity instance identified by an ID comprised of a wrapped `ULong` value.                                                                          |
+| [`UuidEntity`](https://jetbrains.github.io/exposed-api-docs/exposed-dao/org.jetbrains.exposed.v1.dao/-uuid-entity/index.html)           | Base class for an entity instance identified by an ID comprised of a wrapped `kotlin.uuid.Uuid` value.                                                               |
+| [`UUIDEntity`](https://jetbrains.github.io/exposed-api-docs/exposed-dao/org.jetbrains.exposed.v1.dao.java/-u-u-i-d-entity/index.html)   | Base class for an entity instance identified by an ID comprised of a wrapped `java.util.UUID` value. Available from the package `org.jetbrains.exposed.v1.dao.java`. |
+| [`CompositeEntity`](https://jetbrains.github.io/exposed-api-docs/exposed-dao/org.jetbrains.exposed.v1.dao/-composite-entity/index.html) | Base class for an entity instance identified by an ID comprised of multiple wrapped values.                                                                          |
 
 </tab>
 <tab id="entity-types-r2dbc" title="R2DBC" group-key="r2dbc">
 
 | Entity type                                                                                                                                    | Description                                                                                                                                                          |
 |------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [`IntEntity`](https://jetbrains.github.io/Exposed/api/exposed-dao-r2dbc/org.jetbrains.exposed.v1.dao.r2dbc/-int-entity/index.html)             | Base class for an entity instance identified by an ID comprised of a wrapped `Int` value.                                                                            |
-| [`LongEntity`](https://jetbrains.github.io/Exposed/api/exposed-dao-r2dbc/org.jetbrains.exposed.v1.dao.r2dbc/-long-entity/index.html)           | Base class for an entity instance identified by an ID comprised of a wrapped `Long` value.                                                                           |
-| [`UIntEntity`](https://jetbrains.github.io/Exposed/api/exposed-dao-r2dbc/org.jetbrains.exposed.v1.dao.r2dbc/-u-int-entity/index.html)          | Base class for an entity instance identified by an ID comprised of a wrapped `UInt` value.                                                                           |
-| [`ULongEntity`](https://jetbrains.github.io/Exposed/api/exposed-dao-r2dbc/org.jetbrains.exposed.v1.dao.r2dbc/-u-long-entity/index.html)        | Base class for an entity instance identified by an ID comprised of a wrapped `ULong` value.                                                                          |
-| [`UuidEntity`](https://jetbrains.github.io/Exposed/api/exposed-dao-r2dbc/org.jetbrains.exposed.v1.dao.r2dbc/-uuid-entity/index.html)           | Base class for an entity instance identified by an ID comprised of a wrapped `kotlin.uuid.Uuid` value.                                                               |
-| [`UUIDEntity`](https://jetbrains.github.io/Exposed/api/exposed-dao-r2dbc/org.jetbrains.exposed.v1.dao.r2dbc.java/-u-u-i-d-entity/index.html)   | Base class for an entity instance identified by an ID comprised of a wrapped `java.util.UUID` value. Available from the package `org.jetbrains.exposed.v1.dao.java`. |
-| [`CompositeEntity`](https://jetbrains.github.io/Exposed/api/exposed-dao-r2dbc/org.jetbrains.exposed.v1.dao.r2dbc/-composite-entity/index.html) | Base class for an entity instance identified by an ID comprised of multiple wrapped values.                                                                          |
+| [`IntEntity`](https://jetbrains.github.io/exposed-api-docs/exposed-dao-r2dbc/org.jetbrains.exposed.v1.dao.r2dbc/-int-entity/index.html)             | Base class for an entity instance identified by an ID comprised of a wrapped `Int` value.                                                                            |
+| [`LongEntity`](https://jetbrains.github.io/exposed-api-docs/exposed-dao-r2dbc/org.jetbrains.exposed.v1.dao.r2dbc/-long-entity/index.html)           | Base class for an entity instance identified by an ID comprised of a wrapped `Long` value.                                                                           |
+| [`UIntEntity`](https://jetbrains.github.io/exposed-api-docs/exposed-dao-r2dbc/org.jetbrains.exposed.v1.dao.r2dbc/-u-int-entity/index.html)          | Base class for an entity instance identified by an ID comprised of a wrapped `UInt` value.                                                                           |
+| [`ULongEntity`](https://jetbrains.github.io/exposed-api-docs/exposed-dao-r2dbc/org.jetbrains.exposed.v1.dao.r2dbc/-u-long-entity/index.html)        | Base class for an entity instance identified by an ID comprised of a wrapped `ULong` value.                                                                          |
+| [`UuidEntity`](https://jetbrains.github.io/exposed-api-docs/exposed-dao-r2dbc/org.jetbrains.exposed.v1.dao.r2dbc/-uuid-entity/index.html)           | Base class for an entity instance identified by an ID comprised of a wrapped `kotlin.uuid.Uuid` value.                                                               |
+| [`UUIDEntity`](https://jetbrains.github.io/exposed-api-docs/exposed-dao-r2dbc/org.jetbrains.exposed.v1.dao.r2dbc.java/-u-u-i-d-entity/index.html)   | Base class for an entity instance identified by an ID comprised of a wrapped `java.util.UUID` value. Available from the package `org.jetbrains.exposed.v1.dao.java`. |
+| [`CompositeEntity`](https://jetbrains.github.io/exposed-api-docs/exposed-dao-r2dbc/org.jetbrains.exposed.v1.dao.r2dbc/-composite-entity/index.html) | Base class for an entity instance identified by an ID comprised of multiple wrapped values.                                                                          |
 
 </tab>
 </tabs>
@@ -95,13 +95,13 @@ The following entity types are supported:
 
 <tldr>
 
-**JDBC**: [`EntityClass`](https://jetbrains.github.io/Exposed/api/exposed-dao/org.jetbrains.exposed.v1.dao/-entity-class/index.html)
+**JDBC**: [`EntityClass`](https://jetbrains.github.io/exposed-api-docs/exposed-dao/org.jetbrains.exposed.v1.dao/-entity-class/index.html)
 
-**R2DBC**: [`EntityClass`](https://jetbrains.github.io/Exposed/api/exposed-dao-r2dbc/org.jetbrains.exposed.v1.dao.r2dbc/-entity-class/index.html)
+**R2DBC**: [`EntityClass`](https://jetbrains.github.io/exposed-api-docs/exposed-dao-r2dbc/org.jetbrains.exposed.v1.dao.r2dbc/-entity-class/index.html)
 
 </tldr>
 
-The [`EntityClass`](https://jetbrains.github.io/Exposed/api/exposed-dao/org.jetbrains.exposed.v1.dao/-entity-class/index.html)
+The [`EntityClass`](https://jetbrains.github.io/exposed-api-docs/exposed-dao/org.jetbrains.exposed.v1.dao/-entity-class/index.html)
 in the `companion object` block is responsible for managing `Entity` instances, such as creating, querying, and deleting
 records. It also maintains the relationship between the entity class (`StarWarsFilmEntity` in this example) and the database
 table (`StarWarsFilmsTable`).
@@ -142,9 +142,9 @@ or [deleting records](dao-crud-operations.md#delete).
 <primary-label ref="jdbc"/>
 
 For defining entities that are immutable, Exposed provides the additional
-[`ImmutableEntityClass`](https://jetbrains.github.io/Exposed/api/exposed-dao/org.jetbrains.exposed.v1.dao/-immutable-entity-class/index.html)
+[`ImmutableEntityClass`](https://jetbrains.github.io/exposed-api-docs/exposed-dao/org.jetbrains.exposed.v1.dao/-immutable-entity-class/index.html)
 and
-[`ImmutableCachedEntityClass`](https://jetbrains.github.io/Exposed/api/exposed-dao/org.jetbrains.exposed.v1.dao/-immutable-cached-entity-class/index.html).
+[`ImmutableCachedEntityClass`](https://jetbrains.github.io/exposed-api-docs/exposed-dao/org.jetbrains.exposed.v1.dao/-immutable-cached-entity-class/index.html).
 
 The `ImmutableCachedEntityClass` uses an internal cache to store entity loading states by the associated database. This
 ensures that entity updates are synchronized with this class as the lock object.
@@ -161,7 +161,7 @@ after initial assignment.
 * The primary function of the entity class in this context is to query data from the associated table, not to modify it.
 Therefore, inserts can only be performed using the DSL [`.insert()`](DSL-CRUD-operations.topic#insert) method and updates
 can be done either through the DSL [`.update()`](DSL-CRUD-operations.topic#update) or the
-[`ImmutableEntityClass.forceUpdateEntity()`](https://jetbrains.github.io/Exposed/api/exposed-dao/org.jetbrains.exposed.v1.dao/-immutable-entity-class/force-update-entity.html)
+[`ImmutableEntityClass.forceUpdateEntity()`](https://jetbrains.github.io/exposed-api-docs/exposed-dao/org.jetbrains.exposed.v1.dao/-immutable-entity-class/force-update-entity.html)
 methods.
 
 ## Class method overrides
@@ -195,9 +195,9 @@ deletion.
 
 <tldr>
 
-**JDBC**: [`.transform()`](https://jetbrains.github.io/Exposed/api/exposed-dao/org.jetbrains.exposed.v1.dao/-entity-class/transform.html), [`.memoizedTransform()`](https://jetbrains.github.io/Exposed/api/exposed-dao/org.jetbrains.exposed.v1.dao/-entity-class/memoized-transform.html)
+**JDBC**: [`.transform()`](https://jetbrains.github.io/exposed-api-docs/exposed-dao/org.jetbrains.exposed.v1.dao/-entity-class/transform.html), [`.memoizedTransform()`](https://jetbrains.github.io/exposed-api-docs/exposed-dao/org.jetbrains.exposed.v1.dao/-entity-class/memoized-transform.html)
 
-**R2DBC**: [`.transform()`](https://jetbrains.github.io/Exposed/api/exposed-dao-r2dbc/org.jetbrains.exposed.v1.dao.r2dbc/-entity-class/transform.html), [`.memoizedTransform()`](https://jetbrains.github.io/Exposed/api/exposed-dao-r2dbc/org.jetbrains.exposed.v1.dao.r2dbc/-entity-class/memoized-transform.html)
+**R2DBC**: [`.transform()`](https://jetbrains.github.io/exposed-api-docs/exposed-dao-r2dbc/org.jetbrains.exposed.v1.dao.r2dbc/-entity-class/transform.html), [`.memoizedTransform()`](https://jetbrains.github.io/exposed-api-docs/exposed-dao-r2dbc/org.jetbrains.exposed.v1.dao.r2dbc/-entity-class/memoized-transform.html)
 
 </tldr>
 

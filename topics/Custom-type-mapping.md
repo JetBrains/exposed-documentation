@@ -3,7 +3,7 @@
 <primary-label ref="r2dbc"/>
 
 Custom PostgreSQL types like `citext` or `int4range` can be supported in Exposed’s R2DBC module using custom
-[`TypeMapper`](https://jetbrains.github.io/Exposed/api/exposed-r2dbc/org.jetbrains.exposed.v1.r2dbc.mappers/-type-mapper/index.html)
+[`TypeMapper`](https://jetbrains.github.io/exposed-api-docs/exposed-r2dbc/org.jetbrains.exposed.v1.r2dbc.mappers/-type-mapper/index.html)
 implementations. This enables accurate value binding and SQL generation without depending on JDBC-only features like
 `PGobject`.
 

@@ -30,6 +30,6 @@
         <social type="github" href="https://github.com/JetBrains/Exposed">Exposed on GitHub</social>
         <social type="slack" href="https://kotlinlang.slack.com/messages/exposed/">Exposed Slack channel</social>
         <link href="https://www.jetbrains.com/help/exposed/contributing.html">Contribute to Exposed</link>
-        <link href="https://jetbrains.github.io/Exposed/api/index.html">API Documentation</link>
+        <link href="https://jetbrains.github.io/exposed-api-docs/index.html">API Documentation</link>
     </footer>
 </buildprofiles>

@@ -512,8 +512,8 @@ val tx2: JdbcTransaction = TransactionManager.current()
 #### Driver-specific transaction manager interfaces
 
 To enable users to create custom transaction managers for JDBC or R2DBC operations, new interfaces have been introduced:
-* [`JdbcTransactionManager`](https://jetbrains.github.io/Exposed/api/exposed-jdbc/org.jetbrains.exposed.v1.jdbc.transactions/-jdbc-transaction-manager/index.html) in `exposed-jdbc`
-* [`R2dbcTransactionManager`](https://jetbrains.github.io/Exposed/api/exposed-r2dbc/org.jetbrains.exposed.v1.r2dbc.transactions/-r2dbc-transaction-manager/index.html) in `exposed-r2dbc`
+* [`JdbcTransactionManager`](https://jetbrains.github.io/exposed-api-docs/exposed-jdbc/org.jetbrains.exposed.v1.jdbc.transactions/-jdbc-transaction-manager/index.html) in `exposed-jdbc`
+* [`R2dbcTransactionManager`](https://jetbrains.github.io/exposed-api-docs/exposed-r2dbc/org.jetbrains.exposed.v1.r2dbc.transactions/-r2dbc-transaction-manager/index.html) in `exposed-r2dbc`
 
 Both interfaces extend `TransactionManagerApi` and require implementation of a `db` property that returns the associated database instance (`Database` or `R2dbcDatabase`).
 
@@ -593,7 +593,7 @@ val tm: JdbcTransactionManager =
 </compare>
 
 The default argument for the connection `manager` parameter is no longer `ThreadLocalTransactionManager`, which has now been removed. The newly implemented
-[`TransactionManager`](https://jetbrains.github.io/Exposed/api/exposed-jdbc/org.jetbrains.exposed.v1.jdbc.transactions/-transaction-manager/index.html)
+[`TransactionManager`](https://jetbrains.github.io/exposed-api-docs/exposed-jdbc/org.jetbrains.exposed.v1.jdbc.transactions/-transaction-manager/index.html)
 is now passed as the default argument instead.
 
 Additionally, the `currentOrNull()` method has been removed from the `TransactionManagerApi` interface. Instead, it is now available as:
@@ -795,8 +795,8 @@ transaction {
 
 <note>
 The appropriate executable class instance can be resolved for you by calling <code>.toExecutable()</code> (
-<a href="https://jetbrains.github.io/Exposed/api/exposed-jdbc/org.jetbrains.exposed.v1.jdbc.statements/to-executable.html">JDBC</a>,
-<a href="https://jetbrains.github.io/Exposed/api/exposed-r2dbc/org.jetbrains.exposed.v1.r2dbc.statements/to-executable.html">R2DBC</a>,
+<a href="https://jetbrains.github.io/exposed-api-docs/exposed-jdbc/org.jetbrains.exposed.v1.jdbc.statements/to-executable.html">JDBC</a>,
+<a href="https://jetbrains.github.io/exposed-api-docs/exposed-r2dbc/org.jetbrains.exposed.v1.r2dbc.statements/to-executable.html">R2DBC</a>,
 ), as long as the custom statement extends an existing subclass from the Exposed API. Alternatively, the custom statement can
 be passed as an argument to the known executable class constructor.
 </note>
@@ -847,8 +847,8 @@ transaction {
 
 <note>
 The appropriate executable class instance can be resolved for you by calling <code>.toExecutable()</code> (
-<a href="https://jetbrains.github.io/Exposed/api/exposed-jdbc/org.jetbrains.exposed.v1.jdbc.statements/to-executable.html">JDBC</a>,
-<a href="https://jetbrains.github.io/Exposed/api/exposed-r2dbc/org.jetbrains.exposed.v1.r2dbc.statements/to-executable.html">R2DBC</a>).
+<a href="https://jetbrains.github.io/exposed-api-docs/exposed-jdbc/org.jetbrains.exposed.v1.jdbc.statements/to-executable.html">JDBC</a>,
+<a href="https://jetbrains.github.io/exposed-api-docs/exposed-r2dbc/org.jetbrains.exposed.v1.r2dbc.statements/to-executable.html">R2DBC</a>).
 Alternatively, the statement can be passed as an argument directly to the <code>DeleteBlockingExecutable</code> constructor.
 </note>
 

@@ -6,7 +6,7 @@ within your application.
 
 ## Basic usage
 
-To apply custom transformations to a table column, use the [`.transform()`](https://jetbrains.github.io/Exposed/api/exposed-core/org.jetbrains.exposed.v1.core/-table/transform.html)
+To apply custom transformations to a table column, use the [`.transform()`](https://jetbrains.github.io/exposed-api-docs/exposed-core/org.jetbrains.exposed.v1.core/-table/transform.html)
 function.
 
 The transformation consists of two operations:
@@ -53,7 +53,7 @@ Within the `.transform()` function:
 
 ## Reusing a transformation
 
-For transformations that are used by multiple columns or require more complexity, you can define a custom [`ColumnTransformer`](https://jetbrains.github.io/Exposed/api/exposed-core/org.jetbrains.exposed.v1.core/-column-transformer/index.html)
+For transformations that are used by multiple columns or require more complexity, you can define a custom [`ColumnTransformer`](https://jetbrains.github.io/exposed-api-docs/exposed-core/org.jetbrains.exposed.v1.core/-column-transformer/index.html)
 and pass it as an argument to the `.transform()` function:
 
 ```kotlin
@@ -86,7 +86,7 @@ object Meals : Table() {
 
 ## Null transform
 
-The [`.nullTransform()`](https://jetbrains.github.io/Exposed/api/exposed-core/org.jetbrains.exposed.v1.core/-table/null-transform.html)
+The [`.nullTransform()`](https://jetbrains.github.io/exposed-api-docs/exposed-core/org.jetbrains.exposed.v1.core/-table/null-transform.html)
 function applies a transformation that allows a non-nullable database column to be represented as a nullable column in Kotlin.
 
 This transformation does not change the column's definition in the database and remains non-nullable. Instead, it allows
@@ -122,7 +122,7 @@ object Meals : Table() {
 
 ## Non-null transform
 
-The [`.nonNullTransform()`](https://jetbrains.github.io/Exposed/api/exposed-core/org.jetbrains.exposed.v1.core/-table/non-null-transform.html)
+The [`.nonNullTransform()`](https://jetbrains.github.io/exposed-api-docs/exposed-core/org.jetbrains.exposed.v1.core/-table/non-null-transform.html)
 function allows a nullable database column to be represented as a non-nullable Exposed column.
 
 This is useful when the database allows `null`, but your application has a meaningful non-null representation for that
