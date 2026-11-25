@@ -7,7 +7,7 @@
         <b>Required dependencies</b>: <code>org.jetbrains.exposed.plugin:exposed-maven-plugin</code>
     </p>
     <p>
-        <b>Code example</b>: <a href="https://github.com/JetBrains/Exposed/tree/main/documentation-website/Writerside/snippets/exposed-maven-plugin">exposed-maven-plugin</a>
+        <b>Code example</b>: <a href="https://github.com/JetBrains/exposed-documentation/tree/main/snippets/exposed-maven-plugin">exposed-maven-plugin</a>
     </p>
 </tldr>
 

@@ -11,8 +11,8 @@
 <include from="lib.topic" element-id="jdbc-supported"/>
 <include from="lib.topic" element-id="r2dbc-limited-support"/>
 
-**Code examples**: [`exposed-dao-relationships`](https://github.com/JetBrains/Exposed/tree/main/documentation-website/Writerside/snippets/exposed-dao-relationships/),
-[`exposed-dao-r2dbc-relationships`](https://github.com/JetBrains/Exposed/tree/main/documentation-website/Writerside/snippets/exposed-dao-r2dbc-relationships/)
+**Code examples**: [`exposed-dao-relationships`](https://github.com/JetBrains/exposed-documentation/tree/main/snippets/exposed-dao-relationships/),
+[`exposed-dao-r2dbc-relationships`](https://github.com/JetBrains/exposed-documentation/tree/main/snippets/exposed-dao-r2dbc-relationships/)
 
 </tldr>
 

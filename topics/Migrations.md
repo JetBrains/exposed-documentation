@@ -11,7 +11,7 @@
     <include from="lib.topic" element-id="jdbc-supported"/>
     <include from="lib.topic" element-id="r2dbc-supported"/>
     <p>
-        <b>Code example</b>: <a href="https://github.com/JetBrains/Exposed/tree/main/documentation-website/Writerside/snippets/exposed-migrations">exposed-migrations</a>
+        <b>Code example</b>: <a href="https://github.com/JetBrains/exposed-documentation/tree/main/snippets/exposed-migrations">exposed-migrations</a>
     </p>
 </tldr>
 
@@ -290,7 +290,7 @@ While Exposed's migration tools are powerful, there are some limitations:
 * Exposed does not apply generated migration scripts automatically to your target database.
   You must integrate migration execution into your existing workflow, such as Flyway, Liquibase, or manual execution.
 > For an example of manual execution
-> with Flyway, see the [`exposed-migrations` sample project](https://github.com/JetBrains/Exposed/tree/main/documentation-website/Writerside/snippets/exposed-migrations).
+> with Flyway, see the [`exposed-migrations` sample project](https://github.com/JetBrains/exposed-documentation/tree/main/snippets/exposed-migrations).
 > 
 {style="tip"}
 * Some database-specific behaviors, such as SQLite's limited `ALTER TABLE` support, may lead to partial or failed migrations if not reviewed.
