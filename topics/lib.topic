@@ -8,7 +8,7 @@
     <snippet id="code_example">
         <p>
             <b>Code example</b>:
-            <a href="https://github.com/JetBrains/Exposed/tree/main/documentation-website/Writerside/snippets/%example_name%">
+            <a href="https://github.com/JetBrains/exposed-documentation/tree/main/snippets/%example_name%">
                 %example_name%
             </a>
         </p>
