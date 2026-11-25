@@ -27,13 +27,26 @@ desired functionality, steps to reproduce the issue, and any relevant code snipp
 
 ## Documentation
 
-There are multiple ways in which you can contribute to Exposed documentation:
+The Exposed documentation is developed in this repository, [JetBrains/exposed-documentation](https://github.com/JetBrains/exposed-documentation):
+the Writerside topics in `topics/` and the runnable sample projects in `snippets/` that the topics reference code from.
+
+There are multiple ways in which you can contribute to the Exposed documentation:
 
 - Create an issue in [YouTrack](https://youtrack.jetbrains.com/issues/EXPOSED).
-- Submit a [pull request](#pull-requests) containing your proposed changes.
-  Ensure that these modifications are applied directly within the `documentation-website` directory only, **not** to files in the `docs` folder.
+- Submit a pull request with your proposed changes:
+  1. Fork the [documentation repository](https://github.com/JetBrains/exposed-documentation) and create a new branch for your changes.
+  2. Apply your changes to the topics in `topics/`, or to the sample projects in `snippets/`.
+  3. If your change touches a sample project, build it locally to make sure the examples still compile and run, for example,
+     `./gradlew :exposed-dao:build` from the `snippets` directory — see the
+     [snippets README](https://github.com/JetBrains/exposed-documentation/blob/main/snippets/README.md) for details.
+  4. [Create](https://github.com/JetBrains/exposed-documentation/compare) a pull request with a request to merge into the **main** branch.
+
+All changes to `main` land through pull requests — the branch does not accept direct pushes.
 
 ## Code
+
+The Exposed framework itself is developed in the main repository, [JetBrains/Exposed](https://github.com/JetBrains/Exposed).
+The notes below describe code contributions there.
 
 ### Pull Requests
 
@@ -50,15 +63,16 @@ Contributions are made using GitHub [pull requests](https://help.github.com/en/a
 6. When contributing a new feature, provide motivation and use-cases describing why
    the feature not only provides value to Exposed, but also why it would make sense to be part of the Exposed framework itself.
    Complete as many sections of the PR template description as applicable.
-7. If the contribution requires updates to documentation (be it updating existing content or creating new content), either do so in the same PR or
+7. If the contribution requires updates to documentation (be it updating existing content or creating new content), either propose them
+   in the [documentation repository](https://github.com/JetBrains/exposed-documentation) or
    file a new ticket on [YouTrack](https://youtrack.jetbrains.com/issues/EXPOSED).
    Any new public API objects should be documented with a [KDoc](https://kotlinlang.org/docs/kotlin-doc.html) in the same PR.
 8. If the contribution makes any breaking changes, ensure that this is properly denoted in 3 ways:
    - In the PR (and commit) title using the appropriate [conventional commit](https://www.conventionalcommits.org/en/v1.0.0/#commit-message-with--to-draw-attention-to-breaking-change)
    - By ticking the relevant checkbox in the PR template description
-   - By adding relevant details to [Breaking Changes](http://jetbrains.github.io/Exposed/breaking-changes.html)
+   - By adding relevant details to the [Breaking Changes](Breaking-Changes.md) page in the documentation repository
 9. Make sure any code contributed is covered by tests and no existing tests are broken. We use Docker containers to run tests.
-10. Execute the `detekt` task in Gradle to perform code style validation. 
+10. Execute the `detekt` task in Gradle to perform code style validation.
 11. Finally, make sure to run the `apiCheck` Gradle task. If it's not successful, run the `apiDump` Gradle task. Further information can be
    found [here](https://github.com/Kotlin/binary-compatibility-validator).
 
@@ -76,9 +90,9 @@ A few things to remember:
 Test functions:
 
 * Begin each test function name with the word `test`.
-* Employ camelCase for test function names, such as `testInsertEmojisWithInvalidLength`. 
+* Employ camelCase for test function names, such as `testInsertEmojisWithInvalidLength`.
 * Refrain from using names enclosed in backticks for test functions, because `KDocs` cannot reference function names that contain spaces.
-* In the definition of test functions, use a block body instead of an assignment operator. 
+* In the definition of test functions, use a block body instead of an assignment operator.
   For example, do write `fun testMyTest() { withDb{} }`, and avoid writing `fun testMyTest() = withDb{}`.
 
 ### Commit messages
