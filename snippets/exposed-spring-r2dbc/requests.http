@@ -1,0 +1,66 @@
+### Create a user
+POST http://localhost:8080/api/v1/users
+Content-Type: application/json
+
+{
+  "name": "Alice",
+  "age": 30
+}
+
+### Create a user along with their messages
+POST http://localhost:8080/api/v1/users
+Content-Type: application/json
+
+{
+  "name": "Bob",
+  "age": 41,
+  "messageTexts": ["Hello!", "Bonjour!"]
+}
+
+### Create a user with duplicate messages (returns 409 Conflict and stores nothing)
+POST http://localhost:8080/api/v1/users
+Content-Type: application/json
+
+{
+  "name": "Karen",
+  "age": 25,
+  "messageTexts": ["Same message", "Same message"]
+}
+
+### Get all the users
+GET http://localhost:8080/api/v1/users
+
+### Get the first user
+GET http://localhost:8080/api/v1/users/1
+
+### Update the age of the first user
+PUT http://localhost:8080/api/v1/users/1
+Content-Type: application/json
+
+{
+  "age": 31
+}
+
+### Post "Privet!" as the first user
+POST http://localhost:8080/api/v1/messages
+Content-Type: application/json
+
+{
+  "text": "Privet!",
+  "authorId": 1
+}
+
+### Get all the messages
+GET http://localhost:8080/api/v1/messages
+
+### Get the messages of the second user
+GET http://localhost:8080/api/v1/messages?authorId=2
+
+### Get the first message
+GET http://localhost:8080/api/v1/messages/1
+
+### Delete the first message
+DELETE http://localhost:8080/api/v1/messages/1
+
+### Delete the second user and their messages
+DELETE http://localhost:8080/api/v1/users/2

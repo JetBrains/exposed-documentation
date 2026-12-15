@@ -3,15 +3,15 @@
 <show-structure for="chapter,procedure" depth="2"/>
 <var name="artifact_name" value="exposed-spring-boot4-starter"/>
 <var name="artifact2_name" value="exposed-spring-boot-starter"/>
-<var name="example_name" value="exposed-spring"/>
 <tldr>
-    <p>
-        <b>Required dependencies</b>: <code>org.jetbrains.exposed:%artifact_name%</code> or
-        <code>org.jetbrains.exposed:%artifact2_name%</code>
-    </p>
-    <include from="lib.topic" element-id="jdbc-supported"/>
-    <include from="lib.topic" element-id="r2dbc-not-supported"/>
-    <include from="lib.topic" element-id="code_example"/>
+
+  **Required dependencies**: `org.jetbrains.exposed:%artifact_name%` or `org.jetbrains.exposed:%artifact2_name%`
+
+  <include from="lib.topic" element-id="jdbc-supported"/>
+  <include from="lib.topic" element-id="r2dbc-supported"/>
+
+  **Code examples**: [`exposed-spring`](https://github.com/JetBrains/exposed-documentation/tree/main/snippets/exposed-spring/),[`exposed-spring-r2dbc`](https://github.com/JetBrains/exposed-documentation/tree/main/snippets/exposed-spring-r2dbc/)
+
 </tldr>
 
 Exposed provides Spring Boot 3 and Spring Boot 4 integration through the [Exposed Spring Boot starter](#add-dependencies).
@@ -46,14 +46,29 @@ java {
 
 ### Spring Boot 4
 
-To use Exposed with Spring Boot 4, add the `%artifact_name%` artifact to your build script:
+To use Exposed with Spring Boot 4, add the `%artifact_name%` or `%artifact_name%-r2dbc` artifact to your build script:
 
-<include from="lib.topic" element-id="add-dependency"/>
+<tabs group="connectivity">
+  <tab id="jdbc-dependency" title="JDBC" group-key="jdbc">
+    <include from="lib.topic" element-id="add-dependency"/>
 
 This starter includes the latest version of Exposed and its custom [`SpringTransactionManager`](https://jetbrains.github.io/exposed-api-docs/spring7-transaction/org.jetbrains.exposed.v1.spring7.transaction/-spring-transaction-manager/index.html)
 class from the `spring7-transaction` library along with the [Spring Boot Starter JDBC](http://mvnrepository.com/artifact/org.springframework.boot/spring-boot-starter-jdbc).
 
+  </tab>
+  <tab id="r2dbc-dependency" title="R2DBC" group-key="r2dbc">
+    <var name="artifact_name" value="exposed-spring-boot4-starter-r2dbc"/>
+    <include from="lib.topic" element-id="add-dependency"/>
+
+This starter includes the latest version of Exposed and its custom [`SpringReactiveTransactionManager`](https://jetbrains.github.io/exposed-api-docs/spring7-reactive-transaction/org.jetbrains.exposed.v1.spring7.reactive.transaction/-spring-reactive-transaction-manager/index.html)
+class from the `spring7-reactive-transaction` library along with the [Spring Boot Starter R2DBC](https://mvnrepository.com/artifact/org.springframework.boot/spring-boot-starter-r2dbc).
+
+  </tab>
+</tabs>
+
+
 ### Spring Boot 3
+<secondary-label ref="jdbc-only"/>
 
 For applications using Spring Boot 3, use the `%artifact2_name%` artifact:
 
@@ -66,20 +81,36 @@ For applications using Spring Boot 3, use the `%artifact2_name%` artifact:
 
 ## Configure a database connection {id="configure-db"}
 
-The starter depends on [`spring-boot-starter-jdbc`](https://mvnrepository.com/artifact/org.springframework.boot/spring-boot-starter-jdbc),
-so [all standard Spring Boot datasource properties](https://docs.spring.io/spring-boot/appendix/application-properties/index.html#appendix.application-properties.data)
-can be used to configure the database connection.
+The JDBC starter depends on [`spring-boot-starter-jdbc`](https://mvnrepository.com/artifact/org.springframework.boot/spring-boot-starter-jdbc),
+and the R2DBC starter depends on [`spring-boot-starter-r2dbc`](https://mvnrepository.com/artifact/org.springframework.boot/spring-boot-starter-r2dbc).
+This means that you can use [all standard Spring Boot data properties](https://docs.spring.io/spring-boot/appendix/application-properties/index.html#appendix.application-properties.data),
+such as `spring.datasource.*` for JDBC or `spring.r2dbc.*` for R2DBC, to configure the database connection.
 
-To configure a datasource, add the required properties to your
-<path>src/resources/application.properties</path> file. The following example configures the connection for an H2
-in-memory database:
+To configure a connection, add the required properties to your
+<path>src/main/resources/application.properties</path> or <path>src/main/resources/application.yml</path> file.
+The following example configures the connection for an H2 in-memory database:
 
-```generic
-spring.datasource.url=jdbc:h2:mem:testdb
-spring.datasource.driverClassName=org.h2.Driver
-spring.datasource.username=sa
-spring.datasource.password=password
+<tabs group="connectivity">
+  <tab id="jdbc-db-connection" title="JDBC" group-key="jdbc">
+
+  ```generic
+  spring.datasource.url=jdbc:h2:mem:testdb
+  spring.datasource.driverClassName=org.h2.Driver
+  spring.datasource.username=sa
+  spring.datasource.password=password
+  ```
+  </tab>
+  <tab id="r2dbc-db-connection" title="R2DBC" group-key="r2dbc">
+
+```yaml
 ```
+{src="exposed-spring-r2dbc/src/main/resources/application.yml" include-lines="1,4-7"}
+
+The R2DBC driver for your database must also be on the classpath. For H2, add the `io.r2dbc:r2dbc-h2` dependency.
+
+  </tab>
+</tabs>
+
 
 ## Configure Exposed {id="configure-exposed"}
 
@@ -90,14 +121,33 @@ To integrate Exposed with Spring’s transaction infrastructure, you need to do 
 
 ### Enable Exposed auto-configuration {id="auto-config"}
 
-To ensure that Exposed’s transaction manager is used, you need to first enable it and disable Spring Boot’s default
-`DataSourceTransactionManager` autoconfiguration.
+To ensure that Exposed’s transaction manager is used with JDBC, you need to first enable it and disable Spring Boot’s
+default `DataSourceTransactionManagerAutoConfiguration`. You can apply the autoconfiguration directly to the class
+annotated with `@SpringBootApplication`.
 
-You can apply the autoconfiguration directly to the class annotated with `@SpringBootApplication`:
+The R2DBC starter applies its autoconfiguration automatically, so no additional annotations are required:
+
+<tabs group="connectivity">
+  <tab id="jdbc-auto-config" title="JDBC" group-key="jdbc">
 
 ```kotlin
 ```
 {src="exposed-spring/src/main/kotlin/com/example/exposedspring/ExposedSpringApplication.kt" include-symbol="ExposedSpringApplication,main"}
+
+  </tab>
+  <tab id="r2dbc-auto-config" title="R2DBC" group-key="r2dbc">
+
+```kotlin
+```
+{src="exposed-spring-r2dbc/src/main/kotlin/Application.kt" include-symbol="Application,main"}
+
+In addition to registering a [`SpringReactiveTransactionManager`](https://jetbrains.github.io/exposed-api-docs/spring7-reactive-transaction/org.jetbrains.exposed.v1.spring7.reactive.transaction/-spring-reactive-transaction-manager/index.html)
+bean, [`ExposedReactiveAutoConfiguration`](https://jetbrains.github.io/exposed-api-docs/exposed-spring-boot4-starter-r2dbc/org.jetbrains.exposed.v1.spring.boot4.r2dbc.autoconfigure/-exposed-reactive-auto-configuration/index.html)
+applies [`@EnableExposedReactiveTransactionManagement`](https://jetbrains.github.io/exposed-api-docs/spring7-reactive-transaction/org.jetbrains.exposed.v1.spring7.reactive.transaction/-enable-exposed-reactive-transaction-management/index.html),
+so that suspend functions annotated with `@Transactional` can access the current Exposed transaction.
+
+  </tab>
+</tabs>
 
 > For additional options for excluding autoconfiguration classes, see the [official Spring Boot documentation](https://docs.spring.io/spring-boot/reference/using/auto-configuration.html#using.auto-configuration.disabling-specific).
 > 
@@ -105,8 +155,13 @@ You can apply the autoconfiguration directly to the class annotated with `@Sprin
 
 ### Customize Exposed behavior {id="custom-config"}
 
-To customize the default Exposed behavior, register a [`DatabaseConfig`](https://jetbrains.github.io/exposed-api-docs/exposed-spring-boot4-starter/org.jetbrains.exposed.v1.spring.boot4.autoconfigure/-exposed-auto-configuration/database-config.html)
+To customize the default Exposed behavior, register a database configuration bean. For JDBC, register a
+[`DatabaseConfig`](https://jetbrains.github.io/exposed-api-docs/exposed-spring-boot4-starter/org.jetbrains.exposed.v1.spring.boot4.autoconfigure/-exposed-auto-configuration/database-config.html)
+bean. For R2DBC, register an [`R2dbcDatabaseConfig.Builder`](https://jetbrains.github.io/exposed-api-docs/exposed-spring-boot4-starter-r2dbc/org.jetbrains.exposed.v1.spring.boot4.r2dbc.autoconfigure/-exposed-reactive-auto-configuration/database-config.html)
 bean:
+
+<tabs group="connectivity">
+  <tab id="jdbc-custom-config" title="JDBC" group-key="jdbc">
 
 ```kotlin
 @Configuration
@@ -122,7 +177,31 @@ class ExposedConfig {
 }
 ```
 
-> `ExposedAutoConfiguration` registers `@EnableTransactionManagement` with default attribute values. In particular:
+  </tab>
+  <tab id="r2dbc-custom-config" title="R2DBC" group-key="r2dbc">
+
+```kotlin
+@Configuration
+class ExposedConfig {
+    @Bean
+    fun databaseConfig(connectionDetails: R2dbcConnectionDetails) = R2dbcDatabaseConfig {
+        useNestedTransactions = true
+        connectionFactoryOptions {
+            from(connectionDetails.connectionFactoryOptions)
+        }
+    }
+}
+```
+
+Unlike the default configuration, a custom `R2dbcDatabaseConfig.Builder` does not automatically use the connection
+options from the `spring.r2dbc.url` property. Copy them from Spring's `R2dbcConnectionDetails`, as shown above, or set
+the URL explicitly with `setUrl()`. This makes sure that Exposed detects the same database as Spring's `ConnectionFactory`.
+
+  </tab>
+</tabs>
+
+> `ExposedAutoConfiguration` and `ExposedReactiveAutoConfiguration` register `@EnableTransactionManagement` with
+> default attribute values. In particular:
 > ```generic
 > mode = AdviceMode.PROXY
 > proxyTargetClass = false
@@ -177,7 +256,11 @@ The Exposed Spring Boot starter integrates directly with Spring’s declarative 
 
 By annotating a service class or method with Spring’s [`@Transactional`](https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/annotations.html),
 Spring opens and closes the transaction for you.
-Inside the method, you can freely use Exposed DSL or DAO APIs without wrapping your code in `transaction {}` blocks:
+Inside the method, you can freely use Exposed DSL or DAO APIs without wrapping your code in `transaction {}` or
+`suspendTransaction {}` blocks:
+
+<tabs group="connectivity">
+  <tab id="jdbc-transactional" title="JDBC" group-key="jdbc">
 
 ```kotlin
 @Transactional
@@ -193,14 +276,69 @@ class MessageService {
 }
 ```
 
+  </tab>
+  <tab id="r2dbc-transactional" title="R2DBC" group-key="r2dbc">
+
+```kotlin
+```
+{src="exposed-spring-r2dbc/src/main/kotlin/MessageService.kt" include-symbol="MessageService"}
+
+With R2DBC, declare the transactional methods as `suspend` functions and call them from a coroutine, for example,
+from a `suspend` handler function of a Spring WebFlux controller:
+
+```kotlin
+```
+{src="exposed-spring-r2dbc/src/main/kotlin/MessageController.kt" include-symbol="MessageController"}
+
+  </tab>
+</tabs>
+
 Spring opens the transaction before invoking the method and commits or rolls it back when the method completes.
+
+### Use `TransactionalOperator` {id="transactional-operator"}
+
+With R2DBC, Spring can't apply `@Transactional` to a regular, non-`suspend` function that returns `Unit`, such as
+`ApplicationRunner.run()`. In such cases, create a transaction programmatically with Spring's
+[`TransactionalOperator`](https://docs.spring.io/spring-framework/reference/data-access/transaction/programmatic.html#tx-prog-operator)
+and wrap the call in [`withExposedReactiveContext {}`](https://jetbrains.github.io/exposed-api-docs/spring7-reactive-transaction/org.jetbrains.exposed.v1.spring7.reactive.transaction/with-exposed-reactive-context.html).
+This makes the Spring-managed transaction available to Exposed:
+
+```kotlin
+@Component
+class UserSeeder(
+    transactionManager: SpringReactiveTransactionManager
+) : ApplicationRunner {
+    private val transactionalOperator = TransactionalOperator.create(transactionManager)
+
+    override fun run(args: ApplicationArguments) {
+        mono {
+            withExposedReactiveContext {
+                transactionalOperator.executeAndAwait {
+                    UserEntity.insert {
+                        it[name] = "Alice"
+                        it[age] = 30
+                    }
+                }
+            }
+        }.block()
+    }
+}
+```
+
+> Without `withExposedReactiveContext {}`, Exposed can't resolve the current transaction inside
+> `TransactionalOperator.executeAndAwait {}`, and its operations fail.
+>
+{style="note"}
 
 ### Register additional transaction managers
 
-After configuring Exposed, you may still want to register additional transaction managers (for example, a plain JDBC or
-JPA manager).
+After configuring Exposed, you may still want to register additional transaction managers (for example, a plain JDBC,
+R2DBC, or JPA manager).
 
 Define them in separate `@Configuration` classes as usual:
+
+<tabs group="connectivity">
+  <tab id="jdbc-additional-tm" title="JDBC" group-key="jdbc">
 
 ```kotlin
 @Configuration
@@ -213,7 +351,27 @@ class JdbcTransactionManagerConfig {
 }
 ```
 
+  </tab>
+  <tab id="r2dbc-additional-tm" title="R2DBC" group-key="r2dbc">
+
+```kotlin
+@Configuration
+class R2dbcTransactionManagerConfig {
+    @Bean(name = ["r2dbcTransactionManager"])
+    fun r2dbcTransactionManager(
+        connectionFactory: ConnectionFactory
+    ): ReactiveTransactionManager =
+        R2dbcTransactionManager(connectionFactory)
+}
+```
+
+  </tab>
+</tabs>
+
 Select a specific transaction manager using the `transactionManager` attribute of `@Transactional`:
+
+<tabs group="connectivity">
+  <tab id="jdbc-select-tm" title="JDBC" group-key="jdbc">
 
 ```kotlin
 @Transactional(transactionManager = "jdbcTransactionManager")
@@ -222,9 +380,23 @@ fun doSomething() {
 }
 ```
 
+  </tab>
+  <tab id="r2dbc-select-tm" title="R2DBC" group-key="r2dbc">
+
+```kotlin
+@Transactional(transactionManager = "r2dbcTransactionManager")
+suspend fun doSomething() {
+    // ...
+}
+```
+
+  </tab>
+</tabs>
+
 ### Define composed annotations
 
-To reduce repetition, you can define composed annotations:
+To reduce repetition, you can define composed annotations. Both starters register the Exposed transaction manager
+bean under the name `springTransactionManager`:
 
 ```kotlin
 @Transactional(transactionManager = "springTransactionManager")
@@ -241,13 +413,18 @@ fun doSomething() {
 If you register multiple transaction managers, annotate the bean of the default one with `@Primary`. Spring then uses it
 by default when `@Transactional` does not specify a manager.
 
+Otherwise, any `@Transactional` method that does not specify a transaction manager fails with a
+`NoUniqueBeanDefinitionException`, because Spring can't choose between the registered managers.
+
 ## GraalVM native image support {id="graalvm-support"}
 
 You can build a GraalVM native image of a Spring Boot application that uses the Exposed Spring starter without 
 additional configuration.
 
-The starter contributes the required runtime hints through the [`ExposedAotContribution`](https://jetbrains.github.io/exposed-api-docs/exposed-spring-boot4-starter/org.jetbrains.exposed.v1.spring.boot4/-exposed-aot-contribution/index.html)
-class, which enables compatibility with Spring Boot’s AOT (Ahead-of-Time) processing.
+The starter contributes the required runtime hints through the `ExposedAotContribution` class
+([JDBC](https://jetbrains.github.io/exposed-api-docs/exposed-spring-boot4-starter/org.jetbrains.exposed.v1.spring.boot4/-exposed-aot-contribution/index.html),
+[R2DBC](https://jetbrains.github.io/exposed-api-docs/exposed-spring-boot4-starter-r2dbc/org.jetbrains.exposed.v1.spring.boot4.r2dbc/-exposed-aot-contribution/index.html)),
+which enables compatibility with Spring Boot’s AOT (Ahead-of-Time) processing.
 
 ### AOT limitations
 
@@ -258,15 +435,38 @@ setting `spring.exposed.generate-ddl=true` does not enable automatic schema crea
 
 Instead, create the database schema programmatically. For example:
 
+<tabs group="connectivity">
+  <tab id="jdbc-schema-init" title="JDBC" group-key="jdbc">
+
+```kotlin
+```
+{src="exposed-spring/src/main/kotlin/com/example/exposedspring/SchemaInitialize.kt" include-symbol="SchemaInitialize"}
+
+  </tab>
+  <tab id="r2dbc-schema-init" title="R2DBC" group-key="r2dbc">
+
+Remove the `spring.exposed.generate-ddl` property and add a class that extends the starter's
+[`DatabaseInitializer`](https://jetbrains.github.io/exposed-api-docs/exposed-spring-boot4-starter-r2dbc/org.jetbrains.exposed.v1.spring.boot4.r2dbc/-database-initializer/index.html).
+Override `initializeSchema()` to create the tables by referring to them directly:
+
 ```kotlin
 @Component
-@Transactional
-class SchemaInitialize : ApplicationRunner {
-    override fun run(args: ApplicationArguments) {
-        SchemaUtils.create(MessageEntity)
+class SchemaInitializer(
+    applicationContext: ApplicationContext,
+    transactionManager: SpringReactiveTransactionManager,
+) : DatabaseInitializer(applicationContext, emptyList(), TransactionalOperator.create(transactionManager)) {
+
+    override suspend fun initializeSchema() {
+        SchemaUtils.create(UserEntity, MessageEntity)
     }
 }
 ```
+
+`DatabaseInitializer` invokes `initializeSchema()` in a transaction when the application starts, before it accepts any
+requests. For more information about creating transactions without `@Transactional`, see [](#transactional-operator).
+
+  </tab>
+</tabs>
 
 ### Resolve `KotlinReflectionInternalError: Unresolved class`
 
