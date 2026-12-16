@@ -12,4 +12,7 @@
     <primary-label id="experimental" name="Experimental" short-name="Experimental" color="tangerine">
         This feature is experimental. It may be dropped or changed at any time. Opt-in is required (see details below).
     </primary-label>
+    <secondary-label id="jdbc-only" name="JDBC" color="blue">
+        JDBC-only
+    </secondary-label>
 </labels>
