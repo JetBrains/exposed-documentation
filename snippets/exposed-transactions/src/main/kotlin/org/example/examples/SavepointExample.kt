@@ -19,12 +19,12 @@ class SavepointExample {
 
     fun nestedTransaction() {
         transaction {
-            println("Transaction # ${this.id}") // Transaction # 1
+            println(transactionId) // 782e17f9-c05a-4526-b465-3cda67dda3d0
             TestTable.insert { it[amount] = 12 }
             println(TestTable.selectAll().count()) // 1
 
             transaction {
-                println("Transaction # ${this.id}") // Transaction # 2
+                println(transactionId) // 1d76c7f6-a866-45a2-a58c-b8aa8177900f
                 TestTable.insert { it[amount] = 2 }
                 println(TestTable.selectAll().count()) // 2
 
