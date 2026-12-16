@@ -212,6 +212,39 @@ the URL explicitly with `setUrl()`. This makes sure that Exposed detects the sam
 >
 {style="note"}
 
+#### Settings ignored by `@Transactional` {id="transaction-block-settings"}
+
+Some `DatabaseConfig` settings are only honored by Exposed's own [`transaction {}`](Transactions.md) block. If an
+operation is managed by Spring's `@Transactional` instead, these settings have no effect.
+
+For example, this applies to the settings that control how Exposed
+[retries a failed transaction](Transactions.md#maxattempts):
+
+* `defaultMaxAttempts`
+* `defaultMinRetryDelay`
+* `defaultMaxRetryDelay`
+
+A method annotated with `@Transactional` is invoked only once, and any exception is thrown without the operation being
+retried. To retry such an operation, use one of the following options:
+
+* Wrap the operation in a `transaction {}` block instead of using `@Transactional`.
+* Use the native retry options provided by Spring, such as the
+  [`@Retryable`](https://docs.spring.io/spring-framework/reference/core/resilience.html) annotation in Spring
+  Framework 7, or the [Spring Retry](https://github.com/spring-projects/spring-retry) library for earlier versions.
+
+The same applies to the `defaultIsolationLevel` setting, which is ignored for operations managed by `@Transactional`,
+even if you set it in a custom `DatabaseConfig` bean. In this case, the database's default isolation level is used.
+
+If you are not using Exposed-managed transactions, set the isolation level with the `isolation` attribute of the
+annotation instead:
+
+```kotlin
+@Transactional(isolation = Isolation.REPEATABLE_READ)
+fun doSomething() {
+    // ...
+}
+```
+
 
 ### Enable automatic schema creation
 
@@ -329,6 +362,78 @@ class UserSeeder(
 > `TransactionalOperator.executeAndAwait {}`, and its operations fail.
 >
 {style="note"}
+
+### Roll back on additional exception types {id="rollback-rules"}
+
+By default, Spring only rolls back a transaction when a `RuntimeException` or an `Error` is thrown. Any other exception,
+such as a checked `IOException` or a custom class that extends `Exception` directly, causes the transaction to be
+committed.
+
+Exceptions thrown by Exposed when a statement fails already trigger a rollback:
+
+* With JDBC, a failed statement throws an [`ExposedSQLException`](https://jetbrains.github.io/exposed-api-docs/exposed-core/org.jetbrains.exposed.v1.exceptions/-exposed-s-q-l-exception/index.html),
+  which is a `SQLException` and would not be rolled back by default. For this reason, the JDBC starters register an
+  [`ExposedSpringTransactionAttributeSource`](https://jetbrains.github.io/exposed-api-docs/spring7-transaction/org.jetbrains.exposed.v1.spring7.transaction/-exposed-spring-transaction-attribute-source/index.html)
+  bean, which adds a rollback rule for such exceptions.
+* With R2DBC, a failed statement throws an [`ExposedR2dbcException`](https://jetbrains.github.io/exposed-api-docs/exposed-r2dbc/org.jetbrains.exposed.v1.r2dbc/-exposed-r2dbc-exception/index.html),
+  which is a `RuntimeException`. Database errors are therefore rolled back by default, and the R2DBC starter does not
+  register an additional bean.
+
+To roll back on other exception types, set the `rollbackFor` attribute of `@Transactional`. The rule then applies to the
+annotated method or class:
+
+<tabs group="connectivity">
+  <tab id="jdbc-rollback-for" title="JDBC" group-key="jdbc">
+
+```kotlin
+@Service
+class MessageService {
+    @Transactional(rollbackFor = [IOException::class])
+    fun importMessages(path: Path) {
+        // ...
+    }
+}
+```
+
+  </tab>
+  <tab id="r2dbc-rollback-for" title="R2DBC" group-key="r2dbc">
+
+```kotlin
+@Service
+class MessageService {
+    @Transactional(rollbackFor = [IOException::class])
+    suspend fun importMessages(path: Path) {
+        // ...
+    }
+}
+```
+
+With R2DBC, you can also apply a rollback rule to all `@Transactional` methods. To do this, register a custom
+`TransactionAttributeSource` bean:
+
+```kotlin
+@Configuration
+class TransactionConfig {
+    @Bean
+    @Primary
+    @Role(BeanDefinition.ROLE_INFRASTRUCTURE)
+    fun transactionAttributeSource(): TransactionAttributeSource {
+        return AnnotationTransactionAttributeSource(false).apply {
+            addDefaultRollbackRule(RollbackRuleAttribute(IOException::class.java))
+        }
+    }
+}
+```
+
+The `@Primary` annotation is required, because Spring registers its own `TransactionAttributeSource` bean as well.
+
+> This option is not available with the JDBC starters, because they already register a primary
+> `TransactionAttributeSource` bean.
+>
+{style="note"}
+
+  </tab>
+</tabs>
 
 ### Register additional transaction managers
 
