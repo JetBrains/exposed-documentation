@@ -48,6 +48,17 @@ All changes to `main` land through pull requests — the branch does not accept 
 The Exposed framework itself is developed in the main repository, [JetBrains/Exposed](https://github.com/JetBrains/Exposed).
 The notes below describe code contributions there.
 
+### Branches
+
+The repository has two long-lived branches:
+
+* **`main`** — the current release line (`1.6.x`). Bug fixes and security fixes go here. Everything merged to `main` ships in the next patch release.
+* **`develop/1.7`** — the next minor version. New features and improvements go here. It is the base branch for feature PRs.
+
+For each release, the release manager also cuts a short-lived `release/X.Y.Z` branch. Don't base your changes on these branches.
+
+A sync bot cherry-picks every commit merged to `main` onto the develop branch (see [`sync-main-to-develop.yml`](https://github.com/JetBrains/Exposed/blob/main/.github/workflows/sync-main-to-develop.yml)). You don't need to apply your fix to the develop branch yourself. If a cherry-pick conflicts, the bot opens a PR assigned to the author of the fix. Resolve the conflict markers and merge that PR. Until then, the develop branch gets no new commits from `main`.
+
 ### Pull Requests
 
 Contributions are made using GitHub [pull requests](https://help.github.com/en/articles/about-pull-requests):
@@ -55,7 +66,7 @@ Contributions are made using GitHub [pull requests](https://help.github.com/en/a
 1. Fork the [Exposed repository](https://github.com/JetBrains/Exposed), because imitation is the sincerest form of flattery.
 2. Clone your fork to your local machine.
 3. Create a new branch for your changes.
-4. [Create](https://github.com/JetBrains/Exposed/compare) a new PR with a request to merge to the **main** branch.
+4. [Create](https://github.com/JetBrains/Exposed/compare) a new PR. Merge bug fixes into **`main`**. Merge new features and improvements into the develop branch (see [Branches](#branches)).
 5. Ensure that the PR title is clear and refers to an [existing ticket/bug](https://youtrack.jetbrains.com/issues/EXPOSED) if applicable,
    prefixing the title with both a [conventional commit](https://www.conventionalcommits.org/en/v1.0.0/#summary)
    and EXPOSED-&lcub;NUM&rcub;, where &lcub;NUM&rcub; refers to the YouTrack issue code.
