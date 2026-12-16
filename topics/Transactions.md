@@ -149,19 +149,20 @@ To retrieve and check the `Database` instance that would be used by a transactio
 
 By default, a nested transaction block shares the transaction resources of its parent transaction block. This
 means that any changes within the nested transaction affect the outer transaction. If a rollback occurs inside the 
-nested block, it will roll back changes in the parent transaction as well:
+nested block, it will roll back changes in the parent transaction as well.
+Both blocks print the same transaction ID.
 
 ```kotlin
 val db = Database.connect()
 db.useNestedTransactions = false // Default setting
 
 transaction {
-    println("Transaction # ${this.id}") // Transaction # 1
+    println(transactionId) // c767582a-61c3-464a-9921-c66cb08b1ff5
     FooTable.insert{ it[id] = 1 }
     println(FooTable.selectAll().count()) // 1
     
     transaction {
-        println("Transaction # ${this.id}") // Transaction # 1
+        println(transactionId) // c767582a-61c3-464a-9921-c66cb08b1ff5
         FooTable.insert{ it[id] = 2 }
         println(FooTable.selectAll().count()) // 2
     
@@ -175,7 +176,8 @@ transaction {
 ### Independent nested transactions
 
 To allow nested transactions to function independently, set the `useNestedTransactions` property on the `Database`
-instance to `true`:
+instance to `true`.
+The outer and nested blocks print different transaction IDs.
 
 ```kotlin
 val db = Database.connect(
@@ -184,12 +186,12 @@ val db = Database.connect(
 db.useNestedTransactions = true
 
 transaction {
-    println("Transaction # ${this.id}") // Transaction # 1
+    println(transactionId) // 782e17f9-c05a-4526-b465-3cda67dda3d0
     FooTable.insert{ it[id] = 1 }
     println(FooTable.selectAll().count()) // 1
     
     transaction {
-        println("Transaction # ${this.id}") // Transaction # 2
+        println(transactionId) // 1d76c7f6-a866-45a2-a58c-b8aa8177900f
         FooTable.insert{ it[id] = 2 }
         println(FooTable.selectAll().count()) // 2
     
